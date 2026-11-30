@@ -1369,6 +1369,42 @@ function sm_get_sermon_description_raw( $post_id = 0 ) {
 }
 
 /**
+ * Whether a sermon's post body is a copy of its description.
+ *
+ * Sermon Manager 2.30.0's "Sync Now" button copies the description into the
+ * body, so printing both shows the same text twice. Only differences in
+ * paragraph and line break tags, block comments, spacing, backslashes and the
+ * saved form of ampersands and non-breaking spaces are ignored. Any other
+ * markup counts, so a body with its own image or video is never a copy.
+ *
+ * @param int $post_id The sermon. Defaults to the current post.
+ *
+ * @return bool True if they match and are not empty.
+ *
+ * @since 3.8.4
+ */
+function sm_sermon_body_repeats_description( $post_id = 0 ) {
+	$sermon = get_post( $post_id ? $post_id : get_the_ID() );
+
+	if ( ! $sermon instanceof WP_Post ) {
+		return false;
+	}
+
+	$texts = array( (string) get_post_meta( $sermon->ID, 'sermon_description', true ), (string) $sermon->post_content );
+
+	foreach ( $texts as $key => $text ) {
+		$text = preg_replace( '/<!--\s*\/?wp:.*?-->/s', ' ', $text );
+		$text = preg_replace( '/<\/?(?:p|br)(?:\s[^>]*)?\/?>/i', ' ', (string) $text );
+		$text = str_replace( array( '&nbsp;', '&#160;', "\xC2\xA0" ), ' ', stripslashes( (string) $text ) );
+		$text = str_replace( array( '&amp;', '&#038;' ), '&', $text );
+
+		$texts[ $key ] = trim( (string) preg_replace( '/\s+/', ' ', $text ) );
+	}
+
+	return '' !== $texts[0] && $texts[0] === $texts[1];
+}
+
+/**
  * Renders block markup in a sermon description that came from the post body.
  *
  * Sermon Manager 2.30.0 enabled the block editor for sermons, so a description

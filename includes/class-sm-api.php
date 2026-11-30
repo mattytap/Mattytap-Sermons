@@ -187,7 +187,7 @@ class SM_API {
 		$data['_views']                = $post_meta['Views'][0];
 		$data['bible_passage']         = $post_meta['bible_passage'][0];
 		$data['sermon_description']    = $post_meta['sermon_description'][0];
-		$data['sermon_video_embed']    = $post_meta['sermon_video'][0];
+		$data['sermon_video_embed']    = sm_get_sermon_video_embed( $data['id'] );
 		$data['sermon_video_url']      = $post_meta['sermon_video_link'][0];
 		$data['sermon_bulletin']       = $post_meta['sermon_bulletin'][0];
 		$data['_featured_url']         = wp_get_attachment_url( $post_meta['_thumbnail_id'][0] );

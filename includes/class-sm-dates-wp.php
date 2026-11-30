@@ -221,6 +221,7 @@ class SM_Dates_WP extends SM_Dates {
 			$the_terms = ! empty( $terms ) ? (array) $terms : null;
 
 			if ( null === $the_terms ) {
+				$the_terms = array();
 				$get_terms = get_terms(
 					array(
 						'taxonomy'   => $taxonomy,

@@ -1369,13 +1369,38 @@ function sm_get_sermon_description_raw( $post_id = 0 ) {
 }
 
 /**
+ * Reduces sermon text to what matters when comparing two saved copies of it.
+ *
+ * Ignores differences in paragraph and line break tags, paragraph block
+ * comments, spacing, backslashes and the saved form of ampersands and
+ * non-breaking spaces. Every other block comment is kept, because a reusable
+ * or dynamic block has no other markup. So is a paragraph's comment when it
+ * holds metadata, which can replace the text on the page.
+ *
+ * For comparing only. Never save or print the result.
+ *
+ * @param string $text The text.
+ *
+ * @return string The text to compare.
+ *
+ * @since 3.8.4
+ */
+function sm_normalize_sermon_text( $text ) {
+	$text = preg_replace( '/<!--\s*\/?wp:paragraph(?:\s(?:(?!metadata|-->).)*)?-->/s', ' ', (string) $text );
+	$text = preg_replace( '/<\/?(?:p|br)(?:\s[^>]*)?\/?>/i', ' ', (string) $text );
+	$text = str_replace( array( '&nbsp;', '&#160;', "\xC2\xA0" ), ' ', stripslashes( (string) $text ) );
+	$text = str_replace( array( '&amp;', '&#038;' ), '&', $text );
+
+	return trim( (string) preg_replace( '/\s+/', ' ', $text ) );
+}
+
+/**
  * Whether a sermon's post body is a copy of its description.
  *
  * Sermon Manager 2.30.0's "Sync Now" button copies the description into the
- * body, so printing both shows the same text twice. Only differences in
- * paragraph and line break tags, block comments, spacing, backslashes and the
- * saved form of ampersands and non-breaking spaces are ignored. Any other
- * markup counts, so a body with its own image or video is never a copy.
+ * body, so printing both shows the same text twice. Any markup beyond plain
+ * paragraphs counts, so a body with its own image, video or block is never a
+ * copy. See sm_normalize_sermon_text().
  *
  * @param int $post_id The sermon. Defaults to the current post.
  *
@@ -1392,14 +1417,7 @@ function sm_sermon_body_repeats_description( $post_id = 0 ) {
 
 	$texts = array( (string) get_post_meta( $sermon->ID, 'sermon_description', true ), (string) $sermon->post_content );
 
-	foreach ( $texts as $key => $text ) {
-		$text = preg_replace( '/<!--\s*\/?wp:.*?-->/s', ' ', $text );
-		$text = preg_replace( '/<\/?(?:p|br)(?:\s[^>]*)?\/?>/i', ' ', (string) $text );
-		$text = str_replace( array( '&nbsp;', '&#160;', "\xC2\xA0" ), ' ', stripslashes( (string) $text ) );
-		$text = str_replace( array( '&amp;', '&#038;' ), '&', $text );
-
-		$texts[ $key ] = trim( (string) preg_replace( '/\s+/', ' ', $text ) );
-	}
+	$texts = array_map( 'sm_normalize_sermon_text', $texts );
 
 	return '' !== $texts[0] && $texts[0] === $texts[1];
 }

@@ -163,7 +163,7 @@ class SermonManager { // phpcs:ignore
 		 */
 		$existing = (string) $post->post_content;
 
-		if ( '' !== trim( $existing ) && ! sm_is_generated_sermon_excerpt( $existing, $post ) ) {
+		if ( '' !== trim( $existing ) && ! sm_is_proven_sermon_summary( $existing, $post ) ) {
 			return;
 		}
 
@@ -214,6 +214,16 @@ class SermonManager { // phpcs:ignore
 				)
 			)
 		);
+
+		// The write above bypasses WordPress, so drop its cached copy, then
+		// record what the database actually holds so it's recognised later.
+		clean_post_cache( $post_ID );
+
+		$saved = get_post( $post_ID );
+
+		if ( $saved instanceof WP_Post && $saved->post_content === $content ) {
+			sm_record_sermon_summary( $post_ID, $content );
+		}
 	}
 
 	/**

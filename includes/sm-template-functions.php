@@ -568,11 +568,12 @@ if ( ! SermonManager::getOption( 'disable_layouts', false ) ) {
 				 * has already rendered this same body as the description, via
 				 * sm_get_sermon_description_raw(), so appending it here would
 				 * show it twice. The same goes for a body that is a copy of
-				 * the description, as Sermon Manager 2.30.0's "Sync Now" leaves.
+				 * the description, as Sermon Manager 2.30.0's "Sync Now" leaves,
+				 * and for the summary this plugin saves there for search.
 				 */
 				$has_description = '' !== trim( (string) get_post_meta( get_the_ID(), 'sermon_description', true ) );
 
-				if ( $has_description && '' !== trim( wp_strip_all_tags( $editor_content ) ) && ! sm_sermon_body_repeats_description() ) {
+				if ( $has_description && '' !== trim( wp_strip_all_tags( $editor_content ) ) && ! sm_sermon_body_repeats_description() && ! sm_is_proven_sermon_summary( get_post()->post_content, get_post() ) ) {
 					$content .= "\n" . '<div class="wpfc-sermon-editor-content">' . wp_kses_post( $editor_content ) . '</div>';
 				}
 			}

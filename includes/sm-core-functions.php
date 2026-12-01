@@ -1451,8 +1451,8 @@ function sm_do_sermon_blocks( $content ) {
  *
  * This builds the string only. The write path applies its own filters and
  * escaping afterwards, so a site filtering `sm_sermon_post_content` will hold a
- * stored excerpt this does not reproduce exactly; the shape test in
- * `sm_is_generated_sermon_excerpt()` covers that case.
+ * stored excerpt this does not reproduce exactly. That case is covered by the
+ * record `sm_record_sermon_summary()` keeps of what was actually saved.
  *
  * @param int|WP_Post $post The sermon.
  *
@@ -1502,45 +1502,62 @@ function sm_build_sermon_excerpt( $post ) {
 }
 
 /**
- * Decides whether a sermon's post body is an excerpt this plugin generated.
+ * Fingerprint of a saved summary, for recognising it later.
  *
- * Two tests, both identifying this plugin's own output rather than guessing at
- * the author's. The first regenerates the excerpt and compares, which settles
- * it for any sermon whose passage, preacher and series are unchanged since the
- * save. The second recognises the excerpt's shape, for a row left stale by a
- * term rename: plain text throughout, every segment carrying one of the labels
- * the excerpt is built from.
+ * @param string $content The post body.
  *
- * Content that passes neither test is treated as authored, so the failure this
- * risks is rendering an excerpt, never suppressing a sermon's real text.
+ * @return string The fingerprint; empty string if the body is blank.
  *
- * @param string      $content The post body to judge.
- * @param int|WP_Post $post    The sermon it belongs to.
- *
- * @return bool True if the content is a generated excerpt.
- *
- * @since 3.4.7
+ * @since 3.8.4
  */
-function sm_is_generated_sermon_excerpt( $content, $post ) {
-	$content = trim( (string) $content );
+function sm_get_sermon_summary_hash( $content ) {
+	$content = sm_normalize_sermon_text( $content );
 
-	if ( '' === $content ) {
-		return false;
+	return '' === $content ? '' : md5( $content );
+}
+
+/**
+ * Records that this plugin wrote a sermon's post body.
+ *
+ * Keeps the last ten fingerprints, so a summary brought back by restoring a
+ * revision is still recognised. The sermon's details can then change without
+ * the old summary being taken for the author's text. Only pass a body this
+ * plugin wrote: a recorded body is hidden, and may be overwritten.
+ *
+ * @param int    $post_id The sermon.
+ * @param string $content The post body, as saved.
+ *
+ * @since 3.8.4
+ */
+function sm_record_sermon_summary( $post_id, $content ) {
+	$hash   = sm_get_sermon_summary_hash( $content );
+	$stored = get_post_meta( $post_id, '_sm_summary_hashes', true );
+	$stored = is_array( $stored ) ? $stored : array();
+
+	if ( '' === $hash || end( $stored ) === $hash ) {
+		return;
 	}
 
-	// The placeholder the Sermon Browser and Series Engine importers insert, waiting for an excerpt.
-	if ( '%todo_render%' === $content ) {
-		return true;
-	}
+	$stored   = array_values( array_diff( $stored, array( $hash ) ) );
+	$stored[] = $hash;
 
-	$sermon = get_post( $post );
+	update_post_meta( $post_id, '_sm_summary_hashes', array_slice( $stored, -10 ) );
+}
 
-	if ( $sermon instanceof WP_Post && $content === trim( sm_build_sermon_excerpt( $sermon ) ) ) {
-		return true;
-	}
-
-	// The excerpt is plain text, so any markup means the body was authored.
-	if ( has_blocks( $content ) || $content !== wp_strip_all_tags( $content ) ) {
+/**
+ * Whether a body holds nothing but the sermon's labelled details.
+ *
+ * Each ` | ` part must start with a label the excerpt is built from. Details
+ * are a single line, so a body with line breaks was written by somebody.
+ *
+ * @param string $content The text to check.
+ *
+ * @return bool True if every part is labelled.
+ *
+ * @since 3.8.4
+ */
+function sm_is_sermon_summary_label_text( $content ) {
+	if ( preg_match( '/[\r\n]/', $content ) ) {
 		return false;
 	}
 
@@ -1568,4 +1585,174 @@ function sm_is_generated_sermon_excerpt( $content, $post ) {
 	}
 
 	return true;
+}
+
+/**
+ * Whether a body can be shown to be a summary from the sermon's current details.
+ *
+ * Either it is the summary those details give, or it is labelled details
+ * followed by exactly the current description. The second covers a passage or
+ * term that has changed since. A detail that still holds its current value
+ * with more after it has been added to by somebody, so that is not a match.
+ *
+ * @param string  $content The post body.
+ * @param WP_Post $sermon  The sermon.
+ *
+ * @return bool True if it matches.
+ *
+ * @since 3.8.4
+ */
+function sm_sermon_summary_matches_details( $content, $sermon ) {
+	$body = sm_normalize_sermon_text( $content );
+
+	if ( '' === $body ) {
+		return false;
+	}
+
+	if ( sm_normalize_sermon_text( sm_build_sermon_excerpt( $sermon ) ) === $body ) {
+		return true;
+	}
+
+	// Beyond an exact match, any markup means the body was authored.
+	$content = str_replace( "\r\n", "\n", trim( $content ) );
+
+	if ( has_blocks( $content ) || wp_strip_all_tags( $content ) !== $content ) {
+		return false;
+	}
+
+	$description = wp_strip_all_tags( trim( (string) get_post_meta( $sermon->ID, 'sermon_description', true ) ) );
+	$description = str_replace( "\r\n", "\n", $description );
+
+	if ( '' === $description ) {
+		return false;
+	}
+
+	// The leading space covers a sermon that had a description and no details.
+	$content = ' ' . $content;
+	$ending  = ' | ' . $description;
+
+	if ( substr( $content, -strlen( $ending ) ) !== $ending ) {
+		return false;
+	}
+
+	$details = trim( substr( $content, 0, -strlen( $ending ) ) );
+
+	if ( '' === $details ) {
+		return true;
+	}
+
+	if ( ! sm_is_sermon_summary_label_text( $details ) ) {
+		return false;
+	}
+
+	$current = sm_normalize_sermon_text( str_replace( "\r\n", "\n", sm_build_sermon_excerpt( $sermon ) ) );
+	$current = substr( $current, 0, -strlen( sm_normalize_sermon_text( $description ) ) );
+	$current = array_filter( array_map( 'trim', explode( ' | ', $current ) ) );
+
+	foreach ( explode( ' | ', sm_normalize_sermon_text( $details ) ) as $segment ) {
+		foreach ( $current as $detail ) {
+			$detail = rtrim( $detail, ' |' );
+
+			if ( '' !== $detail && $segment !== $detail && 0 === strpos( $segment, $detail ) ) {
+				return false;
+			}
+		}
+	}
+
+	return true;
+}
+
+/**
+ * Whether a sermon's post body can be shown to be this plugin's own summary.
+ *
+ * Use this before overwriting a body, or hiding one beside a description.
+ * sm_is_generated_sermon_excerpt() also accepts text that only looks like a
+ * summary, which could be somebody's own.
+ *
+ * @param string      $content The post body.
+ * @param int|WP_Post $post    The sermon it belongs to.
+ *
+ * @return bool True if it was recorded when saved, or matches the sermon's details.
+ *
+ * @since 3.8.4
+ */
+function sm_is_proven_sermon_summary( $content, $post ) {
+	$content = trim( (string) $content );
+
+	// The placeholder the Sermon Browser and Series Engine importers insert, waiting for an excerpt.
+	if ( '%todo_render%' === $content ) {
+		return true;
+	}
+
+	$sermon = get_post( $post );
+	$hash   = sm_get_sermon_summary_hash( $content );
+
+	if ( '' === $hash || ! $sermon instanceof WP_Post ) {
+		return false;
+	}
+
+	$hashes = get_post_meta( $sermon->ID, '_sm_summary_hashes', true );
+
+	if ( is_array( $hashes ) && in_array( $hash, $hashes, true ) ) {
+		return true;
+	}
+
+	return sm_sermon_summary_matches_details( $content, $sermon );
+}
+
+/**
+ * Records a sermon's summary before a save can change its details.
+ *
+ * A summary saved before 3.8.4 has no record, and can only be recognised while
+ * the sermon's details still match it. Here they are still the old ones.
+ *
+ * @param int $post_id The post about to be updated.
+ *
+ * @since 3.8.4
+ */
+function sm_record_sermon_summary_before_update( $post_id ) {
+	$sermon = get_post( $post_id );
+
+	if ( $sermon instanceof WP_Post && 'wpfc_sermon' === $sermon->post_type && sm_sermon_summary_matches_details( $sermon->post_content, $sermon ) ) {
+		sm_record_sermon_summary( $sermon->ID, $sermon->post_content );
+	}
+}
+
+add_action( 'pre_post_update', 'sm_record_sermon_summary_before_update' );
+
+/**
+ * Decides whether a sermon's post body is an excerpt this plugin generated.
+ *
+ * Either it can be shown to be one, see sm_is_proven_sermon_summary(), or it is
+ * a single line of labelled details with no description, for a row left stale
+ * by a term rename. The second only goes by its shape, so use this to decide
+ * what stands in for an empty description, never to overwrite a body.
+ *
+ * Content that passes neither test is treated as authored, so the failure this
+ * risks is rendering an excerpt, never suppressing a sermon's real text.
+ *
+ * @param string      $content The post body to judge.
+ * @param int|WP_Post $post    The sermon it belongs to.
+ *
+ * @return bool True if the content is a generated excerpt.
+ *
+ * @since 3.4.7
+ */
+function sm_is_generated_sermon_excerpt( $content, $post ) {
+	$content = trim( (string) $content );
+
+	if ( '' === $content ) {
+		return false;
+	}
+
+	if ( sm_is_proven_sermon_summary( $content, $post ) ) {
+		return true;
+	}
+
+	// The excerpt is plain text, so any markup means the body was authored.
+	if ( has_blocks( $content ) || $content !== wp_strip_all_tags( $content ) ) {
+		return false;
+	}
+
+	return sm_is_sermon_summary_label_text( $content );
 }

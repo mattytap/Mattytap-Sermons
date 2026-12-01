@@ -1166,7 +1166,7 @@ class SM_Shortcodes {
 								$output = sm_get_month_heading( $post, $args ) . '<div class="wpfc-sermon wpfc-sermon-shortcode">' . wpfc_sermon_excerpt_v2( true, $args ) . '</div>';
 							}
 
-							echo wp_kses( apply_filters( 'sm_shortcode_sermons_single_output', $output, $post, $args ), sm_template_allowed_html() );
+							sm_print_template_html( apply_filters( 'sm_shortcode_sermons_single_output', $output, $post, $args ) );
 						}
 						?>
 					</div>

@@ -174,7 +174,7 @@ function wpfc_sermon_excerpt( $return = false ) {
 	$output = apply_filters( 'wpfc_sermon_excerpt', $output, $post );
 
 	if ( ! $return ) {
-		echo wp_kses( $output, sm_template_allowed_html() );
+		sm_print_template_html( $output );
 	}
 
 	return $output;
@@ -248,7 +248,7 @@ function wpfc_sermon_single( $return = false, $post = null ) {
 	$output = apply_filters( 'wpfc_sermon_single', $output, $post );
 
 	if ( ! $return ) {
-		echo wp_kses( $output, sm_template_allowed_html() );
+		sm_print_template_html( $output );
 	}
 
 	return $output;

@@ -13,7 +13,7 @@ get_header();
 <?php wpfc_print_partial( 'content-sermon-wrapper-start' ); ?>
 
 <?php
-echo wp_kses( render_wpfc_sorting(), sm_template_allowed_html() );
+sm_print_template_html( render_wpfc_sorting() );
 
 if ( have_posts() ) :
 
@@ -34,7 +34,7 @@ else :
 endif;
 ?>
 
-<?php echo wp_kses( wpfc_get_partial( 'content-sermon-wrapper-end' ), sm_template_allowed_html() ); ?>
+<?php sm_print_template_html( wpfc_get_partial( 'content-sermon-wrapper-end' ) ); ?>
 
 <?php
 get_footer();

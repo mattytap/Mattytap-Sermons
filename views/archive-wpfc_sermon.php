@@ -12,7 +12,7 @@ get_header(); ?>
 <?php wpfc_print_partial( 'content-sermon-wrapper-start' ); ?>
 
 <?php
-echo wp_kses( render_wpfc_sorting(), sm_template_allowed_html() );
+sm_print_template_html( render_wpfc_sorting() );
 
 if ( have_posts() ) :
 
@@ -36,7 +36,7 @@ endif;
 <?php
 if ( has_filter( 'wpfc_get_partial' ) ) {
 	// Filtered markup belongs to whoever filtered it, so it keeps its escaping.
-	echo wp_kses( wpfc_get_partial( 'content-sermon-wrapper-end' ), sm_template_allowed_html() );
+	sm_print_template_html( wpfc_get_partial( 'content-sermon-wrapper-end' ) );
 } else {
 	// Printed as is, like the wrapper start: kses would strip the theme's sidebar forms and scripts (#86).
 	wpfc_print_partial( 'content-sermon-wrapper-end' );

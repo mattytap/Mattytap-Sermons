@@ -108,6 +108,53 @@ function sm_template_allowed_html() {
 }
 
 /**
+ * Print template HTML through wp_kses(), keeping what follows a noscript element.
+ *
+ * Since WordPress 7.2 wp_kses() stops at the first noscript start tag, even
+ * where the allowed list includes noscript, and drops the rest. That cut off
+ * the archive filters after the first dropdown. So there, each stretch of
+ * HTML between noscript elements is filtered by itself. Nothing inside a
+ * noscript element is printed: one holding a submit button is written again
+ * from fixed markup with its label escaped, and any other is left out.
+ * Earlier versions of WordPress get the same wp_kses() call as before.
+ *
+ * @since 3.8.5
+ *
+ * @param string $html The HTML to print.
+ */
+function sm_print_template_html( $html ) {
+	$html   = (string) $html;
+	$pieces = false;
+
+	if ( function_exists( 'wp_sanitize_html_kses' ) && false !== stripos( $html, '<noscript' ) ) {
+		// Comments, scripts and the like are skipped whole, so noscript written inside one is not a split point.
+		$pieces = preg_split(
+			'~(?:<!--.*?-->|<(script|style|textarea|title|iframe)\b.*?</\1\s*>)(*SKIP)(*FAIL)|<noscript\b[^>]*>(.*?)</noscript\s*>~is',
+			$html,
+			-1,
+			PREG_SPLIT_DELIM_CAPTURE
+		);
+	}
+
+	if ( ! is_array( $pieces ) ) {
+		echo wp_kses( $html, sm_template_allowed_html() );
+
+		return;
+	}
+
+	// Each split adds two captures: an unused one, then what the noscript element held.
+	foreach ( $pieces as $index => $piece ) {
+		if ( 0 === $index % 3 ) {
+			echo wp_kses( $piece, sm_template_allowed_html() );
+		} elseif ( 2 === $index % 3 && preg_match( '~<input\b[^>]*\btype\s*=\s*["\']?submit\b[^>]*>~i', $piece, $button ) ) {
+			$label = preg_match( '~\bvalue\s*=\s*(["\'])(.*?)\1~is', $button[0], $value ) ? $value[2] : 'Submit';
+
+			echo '<noscript><div><input type="submit" value="' . esc_attr( $label ) . '"/></div></noscript>';
+		}
+	}
+}
+
+/**
  * Allowed HTML for a sermon's description, as written by its author.
  *
  * The core post list plus provider iframes, so a pasted embed code or an

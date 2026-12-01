@@ -829,8 +829,10 @@ class SermonManager { // phpcs:ignore
 
 						if ( 11 === $value ) {
 							$sm->render_sermon_into_content( $sermon_id, null, true );
-						} else {
+						} elseif ( sm_is_proven_sermon_summary( get_post_field( 'post_content', $sermon_id, 'raw' ), $sermon_id ) ) {
+							// Only our own summaries. This is a direct write with no revision behind it.
 							$wpdb->query( $wpdb->prepare( "UPDATE $wpdb->posts SET `post_content` = '' WHERE `ID` = %d", $sermon_id ) );
+							clean_post_cache( $sermon_id );
 						}
 					}
 

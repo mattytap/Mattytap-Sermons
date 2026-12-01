@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2.
 msgid ""
 msgstr ""
-"Project-Id-Version: Mattytap Sermons 3.8.3\n"
+"Project-Id-Version: Mattytap Sermons 3.8.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mattytap-sermons\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-25T19:52:06+00:00\n"
+"POT-Creation-Date: 2026-12-01T10:58:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: mattytap-sermons\n"
@@ -17,7 +17,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #. translators: %s: The plugin name. Effectively "<strong>Mattytap Sermons</strong>".
 #: sermons.php
-#: sermons.php:928
+#: sermons.php:940
 msgid "Mattytap Sermons"
 msgstr ""
 
@@ -1550,7 +1550,7 @@ msgstr ""
 #: includes/class-sm-post-types.php:108
 #: includes/class-sm-post-types.php:110
 #: includes/class-sm-post-types.php:111
-#: includes/sm-template-functions.php:617
+#: includes/sm-template-functions.php:619
 #: views/partials/content-sermon-single.php:73
 msgid "Series"
 msgstr ""
@@ -1589,7 +1589,7 @@ msgid "No series found"
 msgstr ""
 
 #: includes/class-sm-post-types.php:148
-#: includes/sm-template-functions.php:622
+#: includes/sm-template-functions.php:624
 msgid "Topic"
 msgstr ""
 
@@ -1635,7 +1635,7 @@ msgid "Bible books"
 msgstr ""
 
 #: includes/class-sm-post-types.php:185
-#: includes/sm-template-functions.php:627
+#: includes/sm-template-functions.php:629
 msgid "Book"
 msgstr ""
 
@@ -1851,13 +1851,13 @@ msgstr ""
 msgid "Address resolves to a private or reserved IP range."
 msgstr ""
 
-#: includes/sm-core-functions.php:1422
-#: includes/sm-core-functions.php:1493
+#: includes/sm-core-functions.php:1476
+#: includes/sm-core-functions.php:1564
 msgid "Bible Text:"
 msgstr ""
 
-#: includes/sm-core-functions.php:1438
-#: includes/sm-core-functions.php:1493
+#: includes/sm-core-functions.php:1492
+#: includes/sm-core-functions.php:1564
 msgid "Series:"
 msgstr ""
 
@@ -1893,16 +1893,16 @@ msgstr ""
 msgid "Dismiss this notice"
 msgstr ""
 
-#: sermons.php:703
+#: sermons.php:713
 msgid "Import failed. Please check that you selected a valid export file, then try again."
 msgstr ""
 
-#: sermons.php:707
+#: sermons.php:717
 msgid "Import done!"
 msgstr ""
 
 #. translators: %s: The plugin name. Effectively "<strong>Mattytap Sermons</strong>".
-#: sermons.php:928
+#: sermons.php:940
 #, php-format
 msgid "%s requires output buffering to be turned on to display content. It is currently off. Please enable it or contact your hosting provider for help. Most of plugin functionality will be disabled until output buffering is enabled."
 msgstr ""

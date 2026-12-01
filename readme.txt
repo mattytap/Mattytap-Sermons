@@ -4,7 +4,7 @@ Tags: church, sermon, podcast, preaching, audio
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 3.8.3
+Stable tag: 3.8.4
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -139,6 +139,17 @@ The Plyr player's icons are part of the plugin and load from your own site.
 Mattytap Sermons is a restoration of [Sermon Manager for WordPress](https://wordpress.org/plugins/sermon-manager-for-wordpress/), originally by WP for Church (Jason Westbrook and contributors). The full upstream contributor list is recorded in [CONTRIBUTORS.md](https://github.com/mattytap/Mattytap-Sermons/blob/main/CONTRIBUTORS.md). Translations were originally contributed by GITNE (German, Polish), Gilles Pilloud (French), and the Dutch translation behind v2.15.13.
 
 == Changelog ==
+
+= 3.8.4 =
+
+* Fix: sermon notes and bulletins stored only in the fields for several files now show on the sermon page. Sermon Manager 2.30.0 can move files into those fields and leave the single-file field empty. The 3.0.1 notes said these files were visible again, but that was only true if the sermon also had a single notes or bulletin file. Sorry about that. The files themselves were never changed.
+* Fix: a sermon's text no longer appears twice after Sermon Manager 2.30.0's "Sync Now" button has copied its Description into the main text. This affected block themes, and other themes with Theme Compatibility on. Where the two texts are different, the page looks the same as before. No sermon text is changed.
+* Fix: the search summary the plugin saves with a sermon no longer appears under its Description on block themes, or on other themes with Theme Compatibility on. Editing a sermon's details could also leave the old summary in place, so search could miss your changes. Summaries the plugin recognises as its own now update the next time you save the sermon. To recognise them, it saves a small hidden field with a sermon when you save it. Updating the plugin doesn't change any sermons. Some older summaries can't be told apart from your own text, so they're left alone and may still show or keep search out of date.
+* Fix: saving a sermon could replace your own main text with the search summary if it began with a label the summary uses, such as "Bible Text:". The 3.4.7 notes said only the plugin's own summaries could be replaced, but that wasn't true for this text. Sorry about that. The plugin now leaves this text alone. If yours was replaced, check the sermon's revisions, as WordPress may have kept a copy. If a sermon has no Description and its main text begins with one of these labels and has line breaks, that text now shows on its page. We found this ourselves.
+* Fix: the "Disable and flush existing" option (Settings > Debug > Automatic Excerpt Creation) cleared every sermon's main text, including text people had written. It now clears only the summaries the plugin recognises as its own, so some older ones may stay. If you've used this option and text is missing, check the sermon's revisions, as WordPress may have kept a copy. Inherited from Sermon Manager. We found this ourselves.
+* Security hardening: the REST API now filters a sermon's saved video embed code in the same way as the sermon page. This only matters for unsafe code saved by someone who isn't allowed to post unfiltered HTML, such as an Author, before 3.4.9 or in Sermon Manager. The API doesn't run the code itself. Codes from Administrators and Editors who can post unfiltered HTML are unchanged. We found this ourselves; nobody reported it.
+* Fix: a PHP warning no longer appears when the plugin updates sermon dates and a category, such as topics, has nothing in it. Nothing else changes.
+* Correction to the 3.4.1 notes: they said images you set by hand were left untouched, but that wasn't always true. It could affect sites that moved from Sermon Manager using versions 3.0 to 3.4.0. If you changed or removed a series, speaker or topic image by hand before updating to 3.4.1 or later, the update could have put the original Sermon Manager image back. Items with no image in Sermon Manager kept the one you chose. Sites that moved straight to 3.4.1 or later aren't affected. If an image is wrong, set or remove it again; the repair doesn't run again by itself. If you can't remember which image you'd chosen, the repair's backup may still have it, so please ask on the support forum. This update doesn't change any images.
 
 = 3.8.3 =
 
@@ -339,6 +350,10 @@ First stable release of the renamed Mattytap Sermons line, and the first WordPre
 Earlier versions, from the 3.0 restoration to the 3.1 release candidates, are in [changelog.txt](https://github.com/mattytap/Mattytap-Sermons/blob/main/changelog.txt).
 
 == Upgrade Notice ==
+
+= 3.8.4 =
+
+Shows missing notes and bulletins, stops sermon text and search summaries repeating, better protects your own text and filters old video codes in the REST API. Corrects the 3.0.1, 3.4.1 and 3.4.7 notes. Some sermon pages will look different.
 
 = 3.8.3 =
 

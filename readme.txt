@@ -2,9 +2,9 @@
 Contributors: mattytap
 Tags: church, sermon, podcast, preaching, audio
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 3.8.4
+Stable tag: 3.8.5
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -139,6 +139,11 @@ The Plyr player's icons are part of the plugin and load from your own site.
 Mattytap Sermons is a restoration of [Sermon Manager for WordPress](https://wordpress.org/plugins/sermon-manager-for-wordpress/), originally by WP for Church (Jason Westbrook and contributors). The full upstream contributor list is recorded in [CONTRIBUTORS.md](https://github.com/mattytap/Mattytap-Sermons/blob/main/CONTRIBUTORS.md). Translations were originally contributed by GITNE (German, Polish), Gilles Pilloud (French), and the Dutch translation behind v2.15.13.
 
 == Changelog ==
+
+= 3.8.5 =
+
+* Fix: on WordPress 7.2, the filter bar above a sermon list on classic themes stopped after its first dropdown, and the list underneath was squeezed into a narrow column. WordPress 7.2 filters HTML in a new way and drops everything after a `<noscript>` tag, which each dropdown uses for its Submit button. The filter bar now shows in full. With some settings, part of a theme's sidebar could also go missing on sermon pages, and that's fixed too. Nothing changes on WordPress 7.1 or earlier. We found this ourselves while testing WordPress 7.2 before its release.
+* Tested with WordPress 7.2 Release Candidate 4, including moving from Sermon Manager 2.30.0 and playing audio and video with all four player settings.
 
 = 3.8.4 =
 
@@ -350,6 +355,10 @@ First stable release of the renamed Mattytap Sermons line, and the first WordPre
 Earlier versions, from the 3.0 restoration to the 3.1 release candidates, are in [changelog.txt](https://github.com/mattytap/Mattytap-Sermons/blob/main/changelog.txt).
 
 == Upgrade Notice ==
+
+= 3.8.5 =
+
+Keeps the sermon filter bar whole on WordPress 7.2 with classic themes. Please update before your site moves to 7.2. No data changes.
 
 = 3.8.4 =
 

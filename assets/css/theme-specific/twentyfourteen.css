@@ -30,3 +30,9 @@
 .full-width .site-content .hentry.has-post-thumbnail:first-child {
     margin-top: 0 !important;
 }
+
+/* The side margins of the theme's own posts; on phones the sermon page ran edge to edge. */
+.single-wpfc_sermon .wpfc-twentyfourteen > article {
+    padding-left: 10px;
+    padding-right: 10px;
+}

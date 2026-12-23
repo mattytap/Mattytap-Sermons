@@ -11,3 +11,11 @@
 .wpfc-sermon {
     margin: 0;
 }
+
+/* On phones the theme gives its own posts 20px side margins; ours ran edge to edge. */
+@media (max-width: 643px) {
+    .wpfc-twentythirteen > article {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}

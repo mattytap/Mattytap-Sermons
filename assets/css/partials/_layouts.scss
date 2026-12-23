@@ -8,7 +8,8 @@
 //
 // Layouts are written container-query-first: the grid uses auto-fill so it
 // reflows to the container's own width (sensible inside narrow builder columns,
-// not just the viewport), and the compact row collapses with a @container query.
+// not just the viewport), and the compact row wraps its text under the thumbnail
+// when the card is too narrow for both.
 
 // ---- Grid ----
 // Archive cards (<article>) are direct children of the container; shortcode
@@ -77,13 +78,12 @@
 
   > article,
   #wpfc-sermons-container > .wpfc-sermon-shortcode {
-    container-type: inline-size;
     border-bottom: 1px solid #eee;
   }
 
   .wpfc-sermon-inner {
     display: flex;
-    flex-flow: row nowrap;
+    flex-flow: row wrap;
     align-items: center;
   }
 
@@ -103,24 +103,16 @@
     padding-top: 0;
   }
 
+  // The text keeps a usable width: below about 380px it wraps under the
+  // thumbnail. No container query, which collapses the card where a theme sizes
+  // its box from its contents (as the classic card did, #103).
   .wpfc-sermon-main {
+    flex: 1 1 316px;
     padding: 12px 16px;
   }
 
   .wpfc-sermon-footer {
     margin-top: 8px;
     padding-top: 8px;
-  }
-
-  // Narrow containers (a sidebar, a builder column): drop the thumbnail and let
-  // the header stack so the row never overflows.
-  @container (max-width: 380px) {
-    .wpfc-sermon-image {
-      display: none;
-    }
-
-    .wpfc-sermon-inner {
-      flex-flow: row wrap;
-    }
   }
 }

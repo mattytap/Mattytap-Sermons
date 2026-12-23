@@ -245,6 +245,11 @@ function sm_get_sermon_video_embed( $post = null ) {
  * @return array The classes with the layout modifier appended when not classic.
  */
 function sm_archive_layout_container_class( $classes ) {
+	// The single sermon page uses the same wrapper, and a layout is for lists only.
+	if ( is_singular( 'wpfc_sermon' ) ) {
+		return $classes;
+	}
+
 	$layout = SermonManager::getOption( 'archive_layout', 'classic' );
 
 	if ( in_array( $layout, array( 'compact', 'grid' ), true ) ) {

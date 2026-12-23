@@ -9,11 +9,13 @@
 
 // Themes style button, [type=button] and range inputs broadly, and some of those rules
 // outweigh Plyr's own. These put Plyr's look back on our audio player only (#96).
+// A theme's wide button padding leaves the seek bar too short to use on a phone (#99).
 .plyr--audio:has(.wpfc-sermon-player) {
   .plyr__controls > .plyr__control,
   .plyr__controls > * > .plyr__control {
     margin-top: 0;
     margin-bottom: 0;
+    padding: calc(var(--plyr-control-spacing, 10px) * .7);
     border: 0;
     box-shadow: none;
   }

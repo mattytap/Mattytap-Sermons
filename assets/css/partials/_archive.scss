@@ -124,35 +124,39 @@
   }
 }
 
-// The card switches to image beside text on its own width, not the screen's, so a
-// narrow card in a theme's grid stacks instead of squeezing the image into a strip (#103).
-:has(> .wpfc-sermon-inner) {
-  container-type: inline-size;
-}
+// The image sits beside the text when the card has room for both, and wraps above it
+// when it hasn't (below about 540px), so a narrow card in a theme's grid stacks instead of
+// squeezing the image into a strip (#103). Flex wrapping decides this from the space the
+// card is given. The container query it replaces made the card's box size itself from its
+// own width, and where a theme sizes that box from its contents the card shrank to nothing.
+.wpfc-sermon {
+  &-inner {
+    display: flex;
+    flex-wrap: wrap;
+    // Beside a theme's floated thumbnail a card too narrow to use drops below it instead.
+    min-width: min(180px, 100%);
+  }
 
-// Stacked by default, so a browser without container queries gets the phone layout.
-.wpfc-sermon-image-img {
-  padding-top: 56.25%;
-}
+  &-image {
+    box-sizing: border-box;
+    flex: 1 1 30%;
+    min-width: 180px;
+  }
 
-@container (min-width: 540px) {
-  .wpfc-sermon {
-    &-inner {
-      display: flex;
-      flex-flow: row wrap;
-    }
+  &-main {
+    box-sizing: border-box;
+    flex: 999 1 0%;
+    min-width: 66.67%;
+  }
 
-    &-image {
-      flex: 0 30%;
-    }
+  // An empty paragraph from wpautop can sit in the image link and add a theme's margin.
+  &-image p {
+    margin: 0;
+  }
 
-    &-image-img {
-      height: 100%;
-      padding-top: 0;
-    }
-
-    &-main {
-      flex: 1;
-    }
+  &-image-img {
+    box-sizing: border-box;
+    height: 100%;
+    padding-top: 56.25%;
   }
 }

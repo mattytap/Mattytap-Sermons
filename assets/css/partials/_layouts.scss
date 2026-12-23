@@ -38,6 +38,12 @@
     height: 100%;
   }
 
+  // The classic card's minimum widths are for its own flex row, not a grid track.
+  .wpfc-sermon-image,
+  .wpfc-sermon-main {
+    min-width: 0;
+  }
+
   .wpfc-sermon-image {
     flex: none;
   }
@@ -83,6 +89,12 @@
 
   .wpfc-sermon-image {
     flex: 0 0 64px;
+  }
+
+  // The classic card's minimum widths would hold the thumbnail at 180px.
+  .wpfc-sermon-image,
+  .wpfc-sermon-main {
+    min-width: 0;
   }
 
   .wpfc-sermon-image-img {

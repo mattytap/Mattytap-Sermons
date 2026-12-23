@@ -11,3 +11,9 @@
     padding-left: 0;
     padding-right: 0;
 }
+
+/* With Theme Compatibility off, Astra's flex row doesn't size our wrapper's box, so short cards (compact) left it a strip. */
+.ast-container > .wrap {
+    flex: 1 1 auto;
+    min-width: 0;
+}

@@ -1,0 +1,5 @@
+/* With Theme Compatibility off, Zakra's flex row doesn't size our wrapper's box, so short cards (compact) left it a strip. */
+.zak-row > .wrap {
+    flex: 1 1 auto;
+    min-width: 0;
+}

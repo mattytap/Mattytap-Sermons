@@ -14,7 +14,8 @@
 
 /* On phones the theme gives its own posts 20px side margins; ours ran edge to edge. */
 @media (max-width: 643px) {
-    .wpfc-twentythirteen > article {
+    .wpfc-twentythirteen > article,
+    .wpfc-twentythirteen > #wpfc_sermon_sorting {
         padding-left: 20px;
         padding-right: 20px;
     }

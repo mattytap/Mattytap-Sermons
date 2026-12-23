@@ -501,6 +501,13 @@ switch ( $template ) {
 		}
 		echo '</div></div>';
 		break;
+	case 'botiga':
+		echo '</main>';
+		if ( ! apply_filters( 'sm_disable_sidebar', false ) ) {
+			// Botiga's sidebar hook, so its sidebar settings apply.
+			do_action( 'botiga_do_sidebar' );
+		}
+		break;
 	case 'vantage':
 		echo '</div></div>';
 		if ( ! apply_filters( 'sm_disable_sidebar', false ) ) {

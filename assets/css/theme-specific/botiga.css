@@ -1,0 +1,5 @@
+/* Botiga gives every post its blog-grid column classes (col-lg-4 and the like). Our own list lays sermons out itself. */
+.wpfc-sermon-container > article.wpfc-sermon {
+    flex: none;
+    max-width: none;
+}

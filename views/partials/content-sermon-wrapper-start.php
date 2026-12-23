@@ -1023,6 +1023,11 @@ switch ( $template ) {
 		}
 		echo '<div id="primary" class="content-area"><div class="content-container site-container"><div id="main" class="site-main"><div class="content-wrap"><div class="entry content-bg single-entry"><div class="entry-content-wrap wpfc-sermon-container wpfc-kadence ' . esc_attr( $additional_classes ) . '">';
 		break;
+	case 'botiga':
+		// Botiga's archive.php and single.php: the main area sits in the theme's own row, beside its sidebar.
+		$sm_botiga_class = apply_filters( 'botiga_content_class', '' );
+		echo '<main id="primary" class="site-main ' . esc_attr( $sm_botiga_class ) . ' wpfc-sermon-container wpfc-botiga ' . esc_attr( $additional_classes ) . '">';
+		break;
 	case 'vantage':
 		// Vantage's header.php opens a padded #main.site-main, so the default wrapper's main padded the page twice (single.php:11).
 		echo '<div id="primary" class="content-area"><div id="content" class="site-content wpfc-sermon-container wpfc-vantage ' . esc_attr( $additional_classes ) . '" role="main">';

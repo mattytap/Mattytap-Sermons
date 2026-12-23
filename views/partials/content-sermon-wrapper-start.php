@@ -1023,6 +1023,10 @@ switch ( $template ) {
 		}
 		echo '<div id="primary" class="content-area"><div class="content-container site-container"><div id="main" class="site-main"><div class="content-wrap"><div class="entry content-bg single-entry"><div class="entry-content-wrap wpfc-sermon-container wpfc-kadence ' . esc_attr( $additional_classes ) . '">';
 		break;
+	case 'vantage':
+		// Vantage's header.php opens a padded #main.site-main, so the default wrapper's main padded the page twice (single.php:11).
+		echo '<div id="primary" class="content-area"><div id="content" class="site-content wpfc-sermon-container wpfc-vantage ' . esc_attr( $additional_classes ) . '" role="main">';
+		break;
 	default:
 		echo wp_kses_post( apply_filters( 'sm_templates_wrapper_start', '<div class="wrap"><div id="primary" class="content-area"><main id="main" class="site-main wpfc-sermon-container ' . esc_attr( $additional_classes ) . '">' ) );
 		break;

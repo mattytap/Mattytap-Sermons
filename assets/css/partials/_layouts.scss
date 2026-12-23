@@ -115,4 +115,11 @@
     margin-top: 8px;
     padding-top: 8px;
   }
+
+  // Phones: no thumbnail, as before the row could wrap.
+  @media (max-width: 480px) {
+    .wpfc-sermon-image {
+      display: none;
+    }
+  }
 }

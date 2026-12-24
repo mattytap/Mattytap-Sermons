@@ -4,7 +4,7 @@ Tags: church, sermon, podcast, preaching, audio
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 3.8.5
+Stable tag: 3.8.6
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -141,6 +141,14 @@ The Plyr player's icons are part of the plugin and load from your own site.
 Mattytap Sermons is a restoration of [Sermon Manager for WordPress](https://wordpress.org/plugins/sermon-manager-for-wordpress/), originally by WP for Church (Jason Westbrook and contributors). The full upstream contributor list is recorded in [CONTRIBUTORS.md](https://github.com/mattytap/Mattytap-Sermons/blob/main/CONTRIBUTORS.md). Translations were originally contributed by GITNE (German, Polish), Gilles Pilloud (French), and the Dutch translation behind v2.15.13.
 
 == Changelog ==
+
+= 3.8.6 =
+
+* We repeated our recent theme bench in full this time on WordPress 7.2, on the same 70 free themes, and found further improvements to make. We found these ourselves.
+* Fix: on some themes, sermon lists shrank to a narrow strip, sometimes one word to a line. It happened where a theme sizes the box around the list from what's inside it, and it came in with 3.8.0's fix for tall, narrow card images. Cards now put the image above the text when there isn't room beside it. The compact and grid layouts are fixed too.
+* Fix: choosing the compact or grid archive layout also narrowed every single sermon page. Layouts now apply to lists only.
+* Fix: on some themes, the audio player's seek bar was very short on phones, because the theme's button padding reached the player's controls.
+* Fix: with Theme Compatibility off, sermon pages on Botiga, Vantage, Astra and Zakra now follow the theme's own page layout, and Twenty Thirteen and Twenty Fourteen get side margins on phones.
 
 = 3.8.5 =
 
@@ -357,6 +365,10 @@ First stable release of the renamed Mattytap Sermons line, and the first WordPre
 Earlier versions, from the 3.0 restoration to the 3.1 release candidates, are in [changelog.txt](https://github.com/mattytap/Mattytap-Sermons/blob/main/changelog.txt).
 
 == Upgrade Notice ==
+
+= 3.8.6 =
+
+We repeated our theme bench on WordPress 7.2 and found further improvements: sermon lists no longer shrink to a narrow strip on some themes, and layouts no longer narrow single sermon pages. No data changes.
 
 = 3.8.5 =
 

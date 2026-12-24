@@ -8,7 +8,7 @@ Stable tag: 3.8.6
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Publish your church's sermons by series, preacher and topic, with audio, video and a podcast feed. Free, and a drop-in for Sermon Manager sites.
+Publish your church's sermons by series, preacher and topic, with audio, video and a podcast feed. Free, and a drop-in replacement for Sermon Manager.
 
 == Description ==
 

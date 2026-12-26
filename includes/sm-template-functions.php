@@ -908,6 +908,29 @@ function wpfc_sermon_description( $before = '', $after = '', $return = false ) {
 }
 
 /**
+ * Finds the video ID in a YouTube link.
+ *
+ * Knows the watch, youtu.be, embed, live, Shorts and older /v/ forms, wherever the
+ * ID sits among the other parameters.
+ *
+ * @param string $url The YouTube link.
+ *
+ * @return string The 11-character ID, or an empty string if the link hasn't got one.
+ *
+ * @since 3.8.8
+ */
+function sm_get_youtube_video_id( $url ) {
+	$pattern = '~(?:youtu\.be/|youtube(?:-nocookie)?\.com/(?:(?:embed|live|shorts|v)/|watch/?\?(?:[^#]*&(?:amp;|#0?38;)?)?v=))([\w-]{11})(?![\w-])~i';
+
+	if ( ! preg_match( $pattern, $url, $matches ) ) {
+		return '';
+	}
+
+	// Playlist and channel embeds have a word of the same length where the ID would be.
+	return in_array( $matches[1], array( 'videoseries', 'live_stream' ), true ) ? '' : $matches[1];
+}
+
+/**
  * Renders the video player.
  *
  * @param string   $url  The URL of the video file.
@@ -970,11 +993,18 @@ function wpfc_render_video( $url = '', $seek = true ) {
 			$extra_settings = 'data-plyr_seek=\'' . intval( $seconds ) . '\'';
 		}
 
+		// Read before the seek is removed, which can take the ID with it.
+		$youtube_id = $is_youtube ? sm_get_youtube_video_id( $url ) : '';
+
 		// Remove seek from URL.
 		$url = preg_replace( '/(\?|#|&)t.*$/', '', $url );
 
 		if ( 'plyr' === $player && ( $is_youtube || $is_vimeo ) ) {
-			$output .= '<div data-plyr-provider="' . ( $is_youtube ? 'youtube' : 'vimeo' ) . '" data-plyr-embed-id="' . esc_url( $url ) . '" class="plyr__video-embed wpfc-sermon-video-player video-' . ( $is_youtube ? 'youtube' : 'vimeo' ) . ( 'mediaelement' === $player ? 'mejs__player' : '' ) . '" ' . $extra_settings . '></div>';
+			// Plyr can't read every form of YouTube link, live and Shorts links among
+			// them, so give it the one form it always can (#66).
+			$embed_url = $youtube_id ? 'https://www.youtube.com/watch?v=' . $youtube_id : $url;
+
+			$output .= '<div data-plyr-provider="' . ( $is_youtube ? 'youtube' : 'vimeo' ) . '" data-plyr-embed-id="' . esc_url( $embed_url ) . '" class="plyr__video-embed wpfc-sermon-video-player video-' . ( $is_youtube ? 'youtube' : 'vimeo' ) . ( 'mediaelement' === $player ? 'mejs__player' : '' ) . '" ' . $extra_settings . '></div>';
 		} else {
 			// Browser HTML5 has no script player, and a YouTube or Vimeo link
 			// is a web page that no video tag can play. Use WordPress's own

@@ -72,12 +72,14 @@ class SM_API {
 			}
 
 			if ( ! $data ) {
-				if ( 'sermon_date' === $key ) {
+				// A request that doesn't mention the date leaves the saved one alone. With no
+				// saved date, or one sent empty, use the publish date, as the edit screen does.
+				if ( 'sermon_date' === $key && ( array_key_exists( $key, $params ) || ! get_post_meta( $post->ID, 'sermon_date', true ) ) ) {
 					update_post_meta( $post->ID, 'sermon_date', strtotime( $post->post_date ) );
 					update_post_meta( $post->ID, 'sermon_date_auto', 1 );
-				} else {
-					continue;
 				}
+
+				continue;
 			} else {
 				switch ( $key ) {
 					case 'sermon_audio':

@@ -17,7 +17,8 @@
 .wpfc-sermon-container.wpfc-sermon-layout-grid,
 .wpfc-sermon-layout-grid #wpfc-sermons-container {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  // Never wider than the column itself: many phone columns are under 340px.
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
   gap: 1.5rem;
 }
 

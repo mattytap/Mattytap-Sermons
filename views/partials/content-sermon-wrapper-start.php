@@ -1032,6 +1032,16 @@ switch ( $template ) {
 		// Vantage's header.php opens a padded #main.site-main, so the default wrapper's main padded the page twice (single.php:11).
 		echo '<div id="primary" class="content-area"><div id="content" class="site-content wpfc-sermon-container wpfc-vantage ' . esc_attr( $additional_classes ) . '" role="main">';
 		break;
+	case 'faith':
+		// Faith's archive.php and single.php: the content panel is pulled up over the banner, so the banner comes too.
+		// Its picture setting is off just here, as the sermon prints its own: the banner is the header image or a plain band.
+		global $ilovewp_has_image;
+		add_filter( 'theme_mod_faith_single_featured_image', '__return_zero' );
+		get_template_part( 'template-parts/header-image' );
+		remove_filter( 'theme_mod_faith_single_featured_image', '__return_zero' );
+		$sm_faith_class = true === $ilovewp_has_image ? 'page-has-frame page-has-image' : 'page-has-frame';
+		echo '<div id="site-main" class="' . esc_attr( $sm_faith_class ) . '"><div class="wrapper wrapper-main"><main id="site-content" class="site-main" role="main"><div class="site-content-wrapper wpfc-sermon-container wpfc-faith ' . esc_attr( $additional_classes ) . '">';
+		break;
 	default:
 		echo wp_kses_post( apply_filters( 'sm_templates_wrapper_start', '<div class="wrap"><div id="primary" class="content-area"><main id="main" class="site-main wpfc-sermon-container ' . esc_attr( $additional_classes ) . '">' ) );
 		break;

@@ -1,0 +1,11 @@
+/* Faith gives our sermon cards no space of their own, so the classic list ran together. Grid and compact set their own. */
+.wpfc-faith:not([class*="wpfc-sermon-layout-"]) > article.wpfc-sermon + article.wpfc-sermon {
+    margin-top: 2rem;
+}
+
+/* Faith's image size is narrower than the column: centre it over the centred title. */
+.wpfc-faith .wpfc-sermon-single-image-img {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}

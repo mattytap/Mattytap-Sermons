@@ -514,6 +514,13 @@ switch ( $template ) {
 			get_sidebar();
 		}
 		break;
+	case 'faith':
+		echo '</div></main>';
+		if ( ! apply_filters( 'sm_disable_sidebar', false ) ) {
+			get_sidebar();
+		}
+		echo '</div></div>';
+		break;
 	default:
 		/*
 		 * Without a sidebar.php, get_sidebar() falls back to WordPress's

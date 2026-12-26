@@ -4,7 +4,7 @@ Tags: church, sermon, podcast, preaching, audio
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 3.8.6
+Stable tag: 3.8.7
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -141,6 +141,13 @@ The Plyr player's icons are part of the plugin and load from your own site.
 Mattytap Sermons is a restoration of [Sermon Manager for WordPress](https://wordpress.org/plugins/sermon-manager-for-wordpress/), originally by WP for Church (Jason Westbrook and contributors). The full upstream contributor list is recorded in [CONTRIBUTORS.md](https://github.com/mattytap/Mattytap-Sermons/blob/main/CONTRIBUTORS.md). Translations were originally contributed by GITNE (German, Polish), Gilles Pilloud (French), and the Dutch translation behind v2.15.13.
 
 == Changelog ==
+
+= 3.8.7 =
+
+* Fix: visitors can type the password for a protected sermon again. Since 3.1 the box had been missing from sermon lists, and from the sermon page with Theme Compatibility off. The sermons themselves stayed hidden.
+* Fix: on many phones, sermon cards ran past the right of the column in the grid archive layout. This is now fixed.
+* We've added three more themes to our bench: Divi 4, Divi 5 and Faith, tested on WordPress 7.2. We looked at which themes churches use with this plugin and with Sermon Manager, and these were among the most common we hadn't tested. Divi is the first paid-for theme we've benched, but it's by far the most popular theme we found, so we thought it was worth it. Testing them is how we found the faults in this release.
+* Fix: with Theme Compatibility off, sermon pages and lists on Faith now follow the theme's own page layout, with its margins, banner and sidebar. If you've added your own CSS to correct this on Faith, you may need to remove it.
 
 = 3.8.6 =
 
@@ -365,6 +372,10 @@ First stable release of the renamed Mattytap Sermons line, and the first WordPre
 Earlier versions, from the 3.0 restoration to the 3.1 release candidates, are in [changelog.txt](https://github.com/mattytap/Mattytap-Sermons/blob/main/changelog.txt).
 
 == Upgrade Notice ==
+
+= 3.8.7 =
+
+Password-protected sermons have their password box back, grid cards fit narrow phone screens, and sermon pages follow the Faith theme's own layout. No data changes.
 
 = 3.8.6 =
 

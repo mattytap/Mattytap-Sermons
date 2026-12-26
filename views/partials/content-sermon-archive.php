@@ -124,7 +124,7 @@ if ( get_sermon_image_url() && ! \SermonManager::getOption( 'disable_image_archi
 					</div>
 				<?php endif; ?>
 			<?php else : ?>
-				<?php echo wp_kses_post( get_the_password_form( $post ) ); ?>
+				<?php echo wp_kses( get_the_password_form( $post ), sm_template_allowed_html() ); ?>
 			<?php endif; ?>
 
 			<div class="wpfc-sermon-footer">

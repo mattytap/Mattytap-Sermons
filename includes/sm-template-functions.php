@@ -45,12 +45,17 @@ function sm_template_allowed_html() {
 		'class'  => true,
 	);
 
+	// The last four are on WordPress's own password form.
 	$allowed['input'] = array(
-		'type'  => true,
-		'name'  => true,
-		'value' => true,
-		'id'    => true,
-		'class' => true,
+		'type'             => true,
+		'name'             => true,
+		'value'            => true,
+		'id'               => true,
+		'class'            => true,
+		'size'             => true,
+		'required'         => true,
+		'spellcheck'       => true,
+		'aria-describedby' => true,
 	);
 
 	$allowed['noscript'] = array();

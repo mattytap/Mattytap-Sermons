@@ -22,7 +22,7 @@ while ( have_posts() ) :
 	if ( ! post_password_required( $post ) ) {
 		wpfc_sermon_single_v2(); // You can edit the content of this function in `partials/content-sermon-single.php`.
 	} else {
-		echo wp_kses_post( get_the_password_form( $post ) );
+		echo wp_kses( get_the_password_form( $post ), sm_template_allowed_html() );
 	}
 
 	if ( comments_open() || get_comments_number() ) :

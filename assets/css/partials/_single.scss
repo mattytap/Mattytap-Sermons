@@ -172,8 +172,10 @@
 
 // On a narrow player the seek bar is the only thing that gives, so the volume slider
 // goes (phones have their own volume buttons) and the download cell slims (#99).
+// The same goes for the player on an archive or [sermons] card.
 @container sm-audio (max-width: 480px) {
-  .wpfc-sermon-single-audio .plyr__volume input[type="range"] {
+  .wpfc-sermon-single-audio .plyr__volume input[type="range"],
+  .wpfc-sermon-audio .plyr__volume input[type="range"] {
     display: none;
   }
 

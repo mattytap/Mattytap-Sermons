@@ -59,8 +59,11 @@
     }
   }
 
+  // Measured by the narrow-player rule in _single.scss. Only the player's own box is a
+  // container: one around the whole card made it collapse in some themes (#103).
   &-audio {
     margin-top: 24px;
+    container: sm-audio / inline-size;
   }
 
   &-footer {

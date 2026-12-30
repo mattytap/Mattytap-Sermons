@@ -4,7 +4,7 @@ Tags: church, sermon, podcast, preaching, audio
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 3.8.7
+Stable tag: 3.8.8
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -141,6 +141,13 @@ The Plyr player's icons are part of the plugin and load from your own site.
 Mattytap Sermons is a restoration of [Sermon Manager for WordPress](https://wordpress.org/plugins/sermon-manager-for-wordpress/), originally by WP for Church (Jason Westbrook and contributors). The full upstream contributor list is recorded in [CONTRIBUTORS.md](https://github.com/mattytap/Mattytap-Sermons/blob/main/CONTRIBUTORS.md). Translations were originally contributed by GITNE (German, Polish), Gilles Pilloud (French), and the Dutch translation behind v2.15.13.
 
 == Changelog ==
+
+= 3.8.8 =
+
+* Fix: sermons now have the option to have their one-page form back, with the date, passage and audio all on one screen. We lost it by mistake in 3.0.1, when we began opening sermons in the WordPress block editor. From now on, new sites get the form, and so do churches moving from Sermon Manager, unless they'd turned it off there. If you already use Mattytap Sermons, your screen stays as it is. If you want to go back to the Sermon Manager look and feel for adding sermons, go to Settings > Advanced and tick "Sermon Editing Form".
+* Fix: YouTube live and Shorts links now play in the default player (Plyr). Before, they gave an error. So did YouTube links with a setting such as `time_continue` ahead of the video's ID.
+* Fix: on sermon cards on phones and in the grid layout, the audio player's seek bar was very short, or missing. On a narrow card, the volume slider now makes way for it. The mute button stays.
+* Fix: when another app or program edited a sermon through WordPress's REST API and didn't send the preached date, that date was wiped. It's now left alone. Sermons edited in WordPress itself weren't affected.
 
 = 3.8.7 =
 
@@ -372,6 +379,10 @@ First stable release of the renamed Mattytap Sermons line, and the first WordPre
 Earlier versions, from the 3.0 restoration to the 3.1 release candidates, are in [changelog.txt](https://github.com/mattytap/Mattytap-Sermons/blob/main/changelog.txt).
 
 == Upgrade Notice ==
+
+= 3.8.8 =
+
+YouTube live and Shorts links now play, and the audio seek bar is usable on narrow sermon cards. New sites get a one-page sermon form. If you already use Mattytap Sermons, your screen stays as it is, and you can switch in Settings > Advanced. Your sermons aren't changed.
 
 = 3.8.7 =
 

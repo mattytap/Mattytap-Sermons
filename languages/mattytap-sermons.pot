@@ -2,42 +2,41 @@
 # This file is distributed under the GPLv2.
 msgid ""
 msgstr ""
-"Project-Id-Version: Mattytap Sermons 3.8.7\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mattytap-sermons\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-26T16:07:12+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-30T22:17:22+00:00\n"
+"Project-Id-Version: Mattytap Sermons 3.8.8\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mattytap-sermons\n"
 "X-Domain: mattytap-sermons\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#. translators: %s: The plugin name. Effectively "<strong>Mattytap Sermons</strong>".
-#: sermons.php
-#: sermons.php:940
+#: sermons.php:3
+#: sermons.php:954
 msgid "Mattytap Sermons"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: sermons.php
+#: sermons.php:4
 msgid "https://github.com/mattytap/Mattytap-Sermons"
 msgstr ""
 
 #. Description of the plugin
-#: sermons.php
+#: sermons.php:5
 msgid "A maintained restoration of WP-for-Church's Sermon Manager: add audio and video sermons, manage preachers, series, and more."
 msgstr ""
 
 #. Author of the plugin
-#: sermons.php
+#: sermons.php:7
 msgid "Matt Fawcett (restoration); WP for Church (original)"
 msgstr ""
 
 #. Author URI of the plugin
-#: sermons.php
+#: sermons.php:8
 msgid "https://github.com/mattytap"
 msgstr ""
 
@@ -149,7 +148,7 @@ msgid "Mattytap Sermons Settings"
 msgstr ""
 
 #: includes/admin/class-sm-admin-menus.php:34
-#: includes/class-sm-install.php:264
+#: includes/class-sm-install.php:287
 msgid "Settings"
 msgstr ""
 
@@ -176,8 +175,6 @@ msgstr ""
 msgid "Sermon updated. %s"
 msgstr ""
 
-#. translators: %s: The URL to the sermon.
-#. translators: %s The URL to the sermon.
 #: includes/admin/class-sm-admin-post-types.php:58
 #: includes/admin/class-sm-admin-post-types.php:65
 #: includes/admin/class-sm-admin-post-types.php:77
@@ -220,7 +217,6 @@ msgstr ""
 msgid "Sermon submitted. %s"
 msgstr ""
 
-#. translators: %s: The URL to the sermon.
 #. translators: %s: The preview sermon URL.
 #: includes/admin/class-sm-admin-post-types.php:68
 #: includes/admin/class-sm-admin-post-types.php:74
@@ -464,102 +460,114 @@ msgid "Disable this option if you do not want to count sermon views for editors 
 msgstr ""
 
 #: includes/admin/settings/class-sm-settings-debug.php:102
+msgid "Sermon Editing Form"
+msgstr ""
+
+#: includes/admin/settings/class-sm-settings-debug.php:104
+msgid "Use the one-page form for sermons instead of the block editor."
+msgstr ""
+
+#: includes/admin/settings/class-sm-settings-debug.php:105
+msgid "The one-page form keeps the date, Bible passage, audio and other sermon details together on one screen. Pages and posts are not affected."
+msgstr ""
+
+#: includes/admin/settings/class-sm-settings-debug.php:111
 msgid "Importing Settings"
 msgstr ""
 
-#: includes/admin/settings/class-sm-settings-debug.php:106
+#: includes/admin/settings/class-sm-settings-debug.php:115
 msgid "Comments Status"
 msgstr ""
 
-#: includes/admin/settings/class-sm-settings-debug.php:108
+#: includes/admin/settings/class-sm-settings-debug.php:117
 msgid "Disallow comments"
 msgstr ""
 
-#: includes/admin/settings/class-sm-settings-debug.php:109
+#: includes/admin/settings/class-sm-settings-debug.php:118
 msgid "When this is checked, the comments on all imported sermons in future will be disabled. Default unchecked."
 msgstr ""
 
-#: includes/admin/settings/class-sm-settings-debug.php:114
+#: includes/admin/settings/class-sm-settings-debug.php:123
 msgid "Very Advanced Settings"
 msgstr ""
 
-#: includes/admin/settings/class-sm-settings-debug.php:118
+#: includes/admin/settings/class-sm-settings-debug.php:127
 msgid "Specific Background Updates"
 msgstr ""
 
-#: includes/admin/settings/class-sm-settings-debug.php:123
+#: includes/admin/settings/class-sm-settings-debug.php:132
 msgid "The option named \"Background updates\" executes all un-executed update functions. This option allows you to execute a specific one, even if it's already been executed. Just select a function and save settings.<br><code>[AE]</code> - Already Executed; <code>[NE]</code> - Not Executed"
 msgstr ""
 
-#: includes/admin/settings/class-sm-settings-debug.php:126
+#: includes/admin/settings/class-sm-settings-debug.php:135
 msgid "Automatic Excerpt Creation"
 msgstr ""
 
-#: includes/admin/settings/class-sm-settings-debug.php:129
+#: includes/admin/settings/class-sm-settings-debug.php:138
 msgid "Enable"
 msgstr ""
 
-#: includes/admin/settings/class-sm-settings-debug.php:130
+#: includes/admin/settings/class-sm-settings-debug.php:139
 msgid "Enable and re-create all"
 msgstr ""
 
-#: includes/admin/settings/class-sm-settings-debug.php:131
+#: includes/admin/settings/class-sm-settings-debug.php:140
 msgid "Disable"
 msgstr ""
 
-#: includes/admin/settings/class-sm-settings-debug.php:132
+#: includes/admin/settings/class-sm-settings-debug.php:141
 msgid "Disable and flush existing"
 msgstr ""
 
-#: includes/admin/settings/class-sm-settings-debug.php:134
+#: includes/admin/settings/class-sm-settings-debug.php:143
 msgid "Enables or disables creation of short plaintext excerpt in sermon's <code>post_content</code> database field. Could be removed in future versions. Default enabled."
 msgstr ""
 
-#: includes/admin/settings/class-sm-settings-debug.php:139
+#: includes/admin/settings/class-sm-settings-debug.php:148
 msgid "Plyr JavaScript Loading"
 msgstr ""
 
-#: includes/admin/settings/class-sm-settings-debug.php:142
+#: includes/admin/settings/class-sm-settings-debug.php:151
 msgid "Load files after the website content."
 msgstr ""
 
-#: includes/admin/settings/class-sm-settings-debug.php:143
+#: includes/admin/settings/class-sm-settings-debug.php:152
 msgid "It should never happen now, but we are leaving this option here anyway. Plyr JavaScript files are loaded into <code>&lt;head&gt;</code> by default (before page content), but it used to happen that it's too early. This tried to fix that. But, it is likely that it is not needed in the latest Mattytap Sermons version, since the loader has been changed. Default unchecked."
 msgstr ""
 
-#: includes/admin/settings/class-sm-settings-debug.php:147
+#: includes/admin/settings/class-sm-settings-debug.php:156
 msgid "Disable Plugin Views"
 msgstr ""
 
-#: includes/admin/settings/class-sm-settings-debug.php:149
+#: includes/admin/settings/class-sm-settings-debug.php:158
 msgid "Disable loading of Mattytap Sermons views."
 msgstr ""
 
-#: includes/admin/settings/class-sm-settings-debug.php:150
+#: includes/admin/settings/class-sm-settings-debug.php:159
 msgid "Completely disables loading of views, including overrides. Uses whatever the theme is using. Default disabled."
 msgstr ""
 
-#: includes/admin/settings/class-sm-settings-debug.php:155
+#: includes/admin/settings/class-sm-settings-debug.php:164
 msgid "Force Plugin Views"
 msgstr ""
 
-#: includes/admin/settings/class-sm-settings-debug.php:157
+#: includes/admin/settings/class-sm-settings-debug.php:166
 msgid "Force plugin views."
 msgstr ""
 
-#: includes/admin/settings/class-sm-settings-debug.php:158
+#: includes/admin/settings/class-sm-settings-debug.php:167
 msgid "Forces loading of Mattytap Sermons views, while overriding theme overrides."
 msgstr ""
 
-#: includes/admin/settings/class-sm-settings-debug.php:163
+#: includes/admin/settings/class-sm-settings-debug.php:172
 msgid "Clear All Transients"
 msgstr ""
 
-#: includes/admin/settings/class-sm-settings-debug.php:165
+#: includes/admin/settings/class-sm-settings-debug.php:174
 msgid "Clear all transients on save."
 msgstr ""
 
-#: includes/admin/settings/class-sm-settings-debug.php:166
+#: includes/admin/settings/class-sm-settings-debug.php:175
 msgid "Removes all transients from the database on save. Useful for debugging RSS feed. Your website will not break by executing this."
 msgstr ""
 
@@ -823,7 +831,6 @@ msgstr ""
 msgid "e.g. %s"
 msgstr ""
 
-#. translators: %s: Archive page title, default: "Sermons".
 #: includes/admin/settings/class-sm-settings-general.php:88
 #: includes/class-sm-post-types.php:277
 #: includes/class-sm-post-types.php:279
@@ -836,12 +843,10 @@ msgstr ""
 msgid "This controls the page where sermons will be located, which includes single sermons. For example, by default, all sermons would be located under %1$s, and a single sermon with slug “god” would be under %2$s. Does not apply if \"pretty permalinks\" are not turned on."
 msgstr ""
 
-#. translators: %2$s Example single sermon path, effectively <code>/sermons/god</code>.
 #: includes/admin/settings/class-sm-settings-general.php:91
 msgid "/sermons"
 msgstr ""
 
-#. translators: %2$s Example single sermon path, effectively <code>/sermons/god</code>.
 #: includes/admin/settings/class-sm-settings-general.php:91
 msgid "/sermons/god"
 msgstr ""
@@ -860,12 +865,10 @@ msgstr ""
 msgid "If this option is checked, the taxonomies would also be under the slug set above, for example, by default, series named “Jesus” would be under %1$s, preacher “Mark” would be under %2$s, and so on."
 msgstr ""
 
-#. translators: %2$s Example preacher path, effectively <code>/sermons/preacher/mark</code>.
 #: includes/admin/settings/class-sm-settings-general.php:100
 msgid "/sermons/series/jesus"
 msgstr ""
 
-#. translators: %2$s Example preacher path, effectively <code>/sermons/preacher/mark</code>.
 #: includes/admin/settings/class-sm-settings-general.php:100
 msgid "/sermons/preacher/mark"
 msgstr ""
@@ -880,12 +883,10 @@ msgstr ""
 msgid "Put the label in singular form. It will change the default Preacher to anything you wish. (\"Speaker\", for example). Note: it will also change the slugs. For example, %1$s would become %2$s."
 msgstr ""
 
-#. translators: %2$s Example changed slug/path. Effectively <code>/speaker/mark</code>.
 #: includes/admin/settings/class-sm-settings-general.php:110
 msgid "/preacher/mark"
 msgstr ""
 
-#. translators: %2$s Example changed slug/path. Effectively <code>/speaker/mark</code>.
 #: includes/admin/settings/class-sm-settings-general.php:110
 msgid "/speaker/mark"
 msgstr ""
@@ -900,12 +901,10 @@ msgstr ""
 msgid "Put the label in singular form. It will change the default Service Type label to anything you wish. (\"Congregation\", for example). Note: it will also change the slugs. For example, %1$s would become %2$s."
 msgstr ""
 
-#. translators: %2$s Example changed slug/path. Effectively <code>/service-type/mark</code>.
 #: includes/admin/settings/class-sm-settings-general.php:120
 msgid "/service-type/mark"
 msgstr ""
 
-#. translators: %2$s Example changed slug/path. Effectively <code>/service-type/mark</code>.
 #: includes/admin/settings/class-sm-settings-general.php:120
 msgid "/congregation/mark"
 msgstr ""
@@ -1149,7 +1148,6 @@ msgstr ""
 msgid "Use the %s to diagnose and fix any problems before submitting your Podcast to iTunes."
 msgstr ""
 
-#. translators: %s Feed Validator link, see msgid "Feed Validator".
 #: includes/admin/settings/class-sm-settings-podcast.php:237
 msgid "Feed Validator"
 msgstr ""
@@ -1160,7 +1158,6 @@ msgstr ""
 msgid "Once your Podcast Settings are complete and your Sermons are ready, it&rsquo;s time to %s to the iTunes Store!"
 msgstr ""
 
-#. translators: %s see msgid "Submit Your Podcast".
 #: includes/admin/settings/class-sm-settings-podcast.php:243
 msgid "Submit Your Podcast"
 msgstr ""
@@ -1171,7 +1168,6 @@ msgstr ""
 msgid "Alternatively, if you want to track your Podcast subscribers, simply pass the Podcast Feed URL above through %s. FeedBurner will then give you a new URL to submit to iTunes instead."
 msgstr ""
 
-#. translators: %s see msgid "FeedBurner".
 #: includes/admin/settings/class-sm-settings-podcast.php:249
 msgid "FeedBurner"
 msgstr ""
@@ -1182,7 +1178,6 @@ msgstr ""
 msgid "Please read the %s for more information."
 msgstr ""
 
-#. translators: %s see msgid "iTunes FAQ for Podcast Makers".
 #: includes/admin/settings/class-sm-settings-podcast.php:255
 msgid "iTunes FAQ for Podcast Makers"
 msgstr ""
@@ -1248,7 +1243,6 @@ msgstr ""
 msgid "(optional)"
 msgstr ""
 
-#. translators: %s date format, effectively <code>d/m/Y</code> or the like.
 #: includes/admin/sm-cmb-functions.php:49
 #, php-format
 msgid "format: %s"
@@ -1270,12 +1264,10 @@ msgstr ""
 msgid "Enter the Bible passage with the full book names, e.g. %1$s Or multiple books like %2$s"
 msgstr ""
 
-#. translators: %2$s see msgid "John 3:16-18, John 2:11-12", effectively <code>John 3:16-18, Luke 2:1-3</code>.
 #: includes/admin/sm-cmb-functions.php:70
 msgid "John 3:16-18"
 msgstr ""
 
-#. translators: %2$s see msgid "John 3:16-18, John 2:11-12", effectively <code>John 3:16-18, Luke 2:1-3</code>.
 #: includes/admin/sm-cmb-functions.php:70
 msgid "John 3:16-18, Luke 2:1-3"
 msgstr ""
@@ -1306,7 +1298,6 @@ msgstr ""
 msgid "Length in %s format (fill out only for remote files, local files will get data calculated by default)"
 msgstr ""
 
-#. translators: %s see msgid "hh:mm:ss", effectively <code>hh:mm:ss</code>.
 #: includes/admin/sm-cmb-functions.php:105
 msgid "hh:mm:ss"
 msgstr ""
@@ -1482,11 +1473,11 @@ msgstr ""
 msgid "Save changes"
 msgstr ""
 
-#: includes/class-sm-install.php:249
+#: includes/class-sm-install.php:272
 msgid "Monthly"
 msgstr ""
 
-#: includes/class-sm-install.php:264
+#: includes/class-sm-install.php:287
 msgid "View Mattytap Sermons settings"
 msgstr ""
 
@@ -1902,7 +1893,7 @@ msgid "Import done!"
 msgstr ""
 
 #. translators: %s: The plugin name. Effectively "<strong>Mattytap Sermons</strong>".
-#: sermons.php:940
+#: sermons.php:954
 #, php-format
 msgid "%s requires output buffering to be turned on to display content. It is currently off. Please enable it or contact your hosting provider for help. Most of plugin functionality will be disabled until output buffering is enabled."
 msgstr ""

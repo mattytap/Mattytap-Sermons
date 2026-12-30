@@ -927,6 +927,20 @@ class SermonManager { // phpcs:ignore
 			}
 		);
 
+		// Keep the one-page form for sermons where the setting asks for it, as Sermon Manager 2.30.0 does.
+		add_filter(
+			'use_block_editor_for_post_type',
+			function ( $use_block_editor, $post_type ) {
+				if ( 'wpfc_sermon' === $post_type && SermonManager::getOption( 'disable_gutenberg_block_editor' ) ) {
+					return false;
+				}
+
+				return $use_block_editor;
+			},
+			10,
+			2
+		);
+
 		// Add a notice if output buffering is disabled.
 		add_action(
 			'admin_notices',

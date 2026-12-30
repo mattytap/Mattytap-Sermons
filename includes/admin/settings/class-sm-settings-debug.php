@@ -99,6 +99,15 @@ class SM_Settings_Debug extends SM_Settings_Page {
 				'default'  => 'yes',
 			),
 			array(
+				'title'    => __( 'Sermon Editing Form', 'mattytap-sermons' ),
+				'type'     => 'checkbox',
+				'desc'     => __( 'Use the one-page form for sermons instead of the block editor.', 'mattytap-sermons' ),
+				'desc_tip' => __( 'The one-page form keeps the date, Bible passage, audio and other sermon details together on one screen. Pages and posts are not affected.', 'mattytap-sermons' ),
+				// Sermon Manager 2.30.0's option name, so a choice saved there is kept.
+				'id'       => 'disable_gutenberg_block_editor',
+				'default'  => 'yes',
+			),
+			array(
 				'title' => __( 'Importing Settings', 'mattytap-sermons' ),
 				'type'  => 'separator_title',
 			),

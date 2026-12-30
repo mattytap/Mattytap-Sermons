@@ -120,6 +120,7 @@ class SM_Install {
 		}
 
 		// self::_create_roles(); @todo: will be done in future versions (move it below options).
+		self::_keep_block_editor_for_existing_sites();
 		self::_create_options();
 
 		// Register post types.
@@ -155,6 +156,28 @@ class SM_Install {
 
 		// Trigger action.
 		do_action( 'sm_installed' );
+	}
+
+	/**
+	 * Leaves the sermon editing screen alone on sites already using Mattytap Sermons.
+	 *
+	 * From 3.0.1 to 3.8.7 sermons opened in the block editor, with no setting to
+	 * change it. The setting added in 3.8.8 is on by default, and a site that came
+	 * from Sermon Manager 2.30.0 can still have it saved as on. Either would change
+	 * the screen without anyone asking, so it's switched off once, on the update
+	 * that brings the setting. New sites have no stored version and Sermon Manager
+	 * sites have a 2.x one, so neither is touched.
+	 *
+	 * Has to run before _create_options(), which saves the default.
+	 *
+	 * @since 3.8.8
+	 */
+	private static function _keep_block_editor_for_existing_sites() {
+		$previous = (string) get_option( 'sm_version', '' );
+
+		if ( version_compare( $previous, '3.0', '>=' ) && version_compare( $previous, '3.8.8', '<' ) ) {
+			update_option( 'sermonmanager_disable_gutenberg_block_editor', 'no' );
+		}
 	}
 
 	/**

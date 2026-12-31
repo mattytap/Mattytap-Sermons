@@ -41,3 +41,18 @@
   box-shadow: none;
   text-decoration: none;
 }
+
+// On a phone the seek bar is the only thing in a video's controls that gives, so the volume
+// slider goes, as it does for audio (#114). A media query, not a container: containment on
+// a wrapper can trap Plyr's full-screen fallback, which is fixed to the window.
+@media (max-width: 600px) {
+  // Plyr drops our class from a YouTube or Vimeo video, so those are found by their wrapper.
+  .wpfc-sermon-single-video .plyr--video .plyr__volume input[type="range"] {
+    display: none;
+  }
+
+  // Direct files outside the sermon page. On its own, as a browser without :has() skips it.
+  .plyr--video:has(.wpfc-sermon-video-player) .plyr__volume input[type="range"] {
+    display: none;
+  }
+}

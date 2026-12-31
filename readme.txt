@@ -59,7 +59,7 @@ If you have an existing Sermon Manager install, install Mattytap Sermons, deacti
 
 = Migrating from Sermon Browser or Series Engine =
 
-Mattytap Sermons inherits Sermon Manager's import functionality for these older sermon plugins. Once Mattytap Sermons is activated, the importer is available under Tools → Import.
+Mattytap Sermons inherits Sermon Manager's import functionality for these older sermon plugins. Once Mattytap Sermons is activated, the importer is available under Sermons > Import/Export.
 
 == Frequently Asked Questions ==
 
@@ -111,7 +111,7 @@ Not in Mattytap Sermons itself. [Blocks for Sermon Manager](https://wordpress.or
 
 = Does it work with my theme? =
 
-Before 3.8.0 we tested the plugin with 70 free themes from WordPress.org, with Theme Compatibility on and off. The list is on the [3.8.0 release](https://github.com/mattytap/Mattytap-Sermons/releases/tag/v3.8.0). We can't test paid themes, because we don't buy them. Several popular paid themes are add-ons to a free theme we did test (Astra, GeneratePress, Kadence, Neve and OceanWP, for example), so their core has been through the same checks.
+Before 3.8.0 we tested the plugin with 70 free themes from WordPress.org, with Theme Compatibility on and off. The list is on the [3.8.0 release](https://github.com/mattytap/Mattytap-Sermons/releases/tag/v3.8.0). We can't test most paid themes, because we don't buy them. Divi is the exception: we tested Divi 4 and 5 for 3.8.7. Several popular paid themes are add-ons to a free theme we did test (Astra, GeneratePress, Kadence, Neve and OceanWP, for example), so their core has been through the same checks.
 
 If your sermon pages look wrong, first turn on Theme Compatibility under Sermons > Settings > Advanced. It lets your theme draw the page and fixes most layout problems straight away. If that doesn't help, open a support topic. Include the theme's name and version, a link to a sermon page, a screenshot, and what you expected to see. If you're willing to try the fix on your site before it's released, we'll fix it.
 
@@ -156,34 +156,34 @@ Mattytap Sermons is a restoration of [Sermon Manager for WordPress](https://word
 
 = 3.8.7 =
 
-* Fix: visitors can type the password for a protected sermon again. Since 3.1 the box had been missing from sermon lists, and from the sermon page with Theme Compatibility off. The sermons themselves stayed hidden.
-* Fix: on many phones, sermon cards ran past the right of the column in the grid archive layout. This is now fixed.
-* We've added three more themes to our bench: Divi 4, Divi 5 and Faith, tested on WordPress 7.2. We looked at which themes churches use with this plugin and with Sermon Manager, and these were among the most common we hadn't tested. Divi is the first paid-for theme we've benched, but it's by far the most popular theme we found, so we thought it was worth it. Testing them is how we found the faults in this release.
-* Fix: with Theme Compatibility off, sermon pages and lists on Faith now follow the theme's own page layout, with its margins, banner and sidebar. If you've added your own CSS to correct this on Faith, you may need to remove it.
+* Fix: visitors can type the password for a protected sermon again. The box had been missing since 3.1 from sermon lists, and from sermon pages with Theme Compatibility off. The sermons themselves stayed hidden.
+* Fix: in the grid layout, sermon cards no longer run off the side on many phones.
+* Fix: with Theme Compatibility off, sermon pages and lists on Faith now follow the theme's own layout. If you've added your own CSS to correct this, you may need to remove it.
+* Also tested with Divi 4, Divi 5 and Faith on WordPress 7.2, which is how we found these faults.
 
 = 3.8.6 =
 
-* We repeated our recent theme bench in full this time on WordPress 7.2, on the same 70 free themes, and found further improvements to make. We found these ourselves.
-* Fix: on some themes, sermon lists shrank to a narrow strip, sometimes one word to a line. It happened where a theme sizes the box around the list from what's inside it, and it came in with 3.8.0's fix for tall, narrow card images. Cards now put the image above the text when there isn't room beside it. The compact and grid layouts are fixed too.
-* Fix: choosing the compact or grid archive layout also narrowed every single sermon page. Layouts now apply to lists only.
-* Fix: on some themes, the audio player's seek bar was very short on phones, because the theme's button padding reached the player's controls.
-* Fix: with Theme Compatibility off, sermon pages on Botiga, Vantage, Astra and Zakra now follow the theme's own page layout, and Twenty Thirteen and Twenty Fourteen get side margins on phones.
+* Fix: sermon lists no longer shrink to a narrow strip on some themes. This came in with 3.8.0.
+* Fix: choosing the compact or grid layout no longer narrows single sermon pages.
+* Fix: the audio player's seek bar was very short on phones with some themes.
+* Fix: with Theme Compatibility off, sermon pages on Botiga, Vantage, Astra and Zakra now follow the theme's own layout, and Twenty Thirteen and Twenty Fourteen get side margins on phones.
+* Tested again with the same 70 free themes, this time on WordPress 7.2.
 
 = 3.8.5 =
 
-* Fix: on WordPress 7.2, the filter bar above a sermon list on classic themes stopped after its first dropdown, and the list underneath was squeezed into a narrow column. WordPress 7.2 filters HTML in a new way and drops everything after a `<noscript>` tag, which each dropdown uses for its Submit button. The filter bar now shows in full. With some settings, part of a theme's sidebar could also go missing on sermon pages, and that's fixed too. Nothing changes on WordPress 7.1 or earlier. We found this ourselves while testing WordPress 7.2 before its release.
-* Tested with WordPress 7.2 Release Candidate 4, including moving from Sermon Manager 2.30.0 and playing audio and video with all four player settings.
+* Fix: on WordPress 7.2 with a classic theme, the filter bar above a sermon list stopped after its first dropdown and squeezed the list below it. With some settings, part of the theme's sidebar could go missing too. Nothing changes on WordPress 7.1 or earlier.
+* Tested with WordPress 7.2 Release Candidate 4, including moving from Sermon Manager 2.30.0.
 
 = 3.8.4 =
 
-* Fix: sermon notes and bulletins stored only in the fields for several files now show on the sermon page. Sermon Manager 2.30.0 can move files into those fields and leave the single-file field empty. The 3.0.1 notes said these files were visible again, but that was only true if the sermon also had a single notes or bulletin file. Sorry about that. The files themselves were never changed.
-* Fix: a sermon's text no longer appears twice after Sermon Manager 2.30.0's "Sync Now" button has copied its Description into the main text. This affected block themes, and other themes with Theme Compatibility on. Where the two texts are different, the page looks the same as before. No sermon text is changed.
-* Fix: the search summary the plugin saves with a sermon no longer appears under its Description on block themes, or on other themes with Theme Compatibility on. Editing a sermon's details could also leave the old summary in place, so search could miss your changes. Summaries the plugin recognises as its own now update the next time you save the sermon. To recognise them, it saves a small hidden field with a sermon when you save it. Updating the plugin doesn't change any sermons. Some older summaries can't be told apart from your own text, so they're left alone and may still show or keep search out of date.
-* Fix: saving a sermon could replace your own main text with the search summary if it began with a label the summary uses, such as "Bible Text:". The 3.4.7 notes said only the plugin's own summaries could be replaced, but that wasn't true for this text. Sorry about that. The plugin now leaves this text alone. If yours was replaced, check the sermon's revisions, as WordPress may have kept a copy. If a sermon has no Description and its main text begins with one of these labels and has line breaks, that text now shows on its page. We found this ourselves.
-* Fix: the "Disable and flush existing" option (Settings > Debug > Automatic Excerpt Creation) cleared every sermon's main text, including text people had written. It now clears only the summaries the plugin recognises as its own, so some older ones may stay. If you've used this option and text is missing, check the sermon's revisions, as WordPress may have kept a copy. Inherited from Sermon Manager. We found this ourselves.
-* Security hardening: the REST API now filters a sermon's saved video embed code in the same way as the sermon page. This only matters for unsafe code saved by someone who isn't allowed to post unfiltered HTML, such as an Author, before 3.4.9 or in Sermon Manager. The API doesn't run the code itself. Codes from Administrators and Editors who can post unfiltered HTML are unchanged. We found this ourselves; nobody reported it.
-* Fix: a PHP warning no longer appears when the plugin updates sermon dates and a category, such as topics, has nothing in it. Nothing else changes.
-* Correction to the 3.4.1 notes: they said images you set by hand were left untouched, but that wasn't always true. It could affect sites that moved from Sermon Manager using versions 3.0 to 3.4.0. If you changed or removed a series, speaker or topic image by hand before updating to 3.4.1 or later, the update could have put the original Sermon Manager image back. Items with no image in Sermon Manager kept the one you chose. Sites that moved straight to 3.4.1 or later aren't affected. If an image is wrong, set or remove it again; the repair doesn't run again by itself. If you can't remember which image you'd chosen, the repair's backup may still have it, so please ask on the support forum. This update doesn't change any images.
+* Fix: notes and bulletins stored only in Sermon Manager 2.30.0's fields for several files now show on the sermon page. The 3.0.1 notes said this was fixed, but it only worked if the sermon had a single file too. The files were never changed.
+* Fix: a sermon's text no longer appears twice after using Sermon Manager 2.30.0's "Sync Now" button.
+* Fix: the search summary saved with a sermon no longer appears under its Description, and it now updates when you save the sermon. Some older summaries can't be told apart from your own text, so they're left alone.
+* Fix: saving a sermon no longer replaces your own text if it starts with a label the summary uses, such as "Bible Text:". 3.4.7 didn't fully fix this. If yours was replaced, check the sermon's revisions, as WordPress may have kept a copy.
+* Fix: "Disable and flush existing" (Settings > Advanced > Automatic Excerpt Creation) now clears only summaries the plugin recognises as its own. Before, it cleared every sermon's main text. If yours is missing, check the sermon's revisions. Inherited from Sermon Manager.
+* Security hardening: the REST API now filters a sermon's saved video embed code, as the sermon page already did. It only matters for unsafe code saved before 3.4.9, or in Sermon Manager, by someone such as an Author.
+* Fix: a PHP warning no longer appears when the plugin updates sermon dates and a category, such as topics, has nothing in it.
+* Correction for 3.4.1: on sites that moved from Sermon Manager and used versions 3.0 to 3.4.0, its image repair could put back a series, speaker or topic image you'd changed or removed by hand. If one is wrong, set or remove it again; the repair doesn't run twice. If you can't remember which image you'd chosen, ask on the support forum, as the repair's backup may still have it.
 
 = 3.8.3 =
 
@@ -201,25 +201,22 @@ Mattytap Sermons is a restoration of [Sermon Manager for WordPress](https://word
 
 = 3.8.0 =
 
-A support topic about the Kadence theme prompted a review of how sermon pages sit inside themes. We tested the plugin with 70 free themes, including every default Twenty theme, with Theme Compatibility on and off, and the fixes below came from that. Most of the faults were inherited from Sermon Manager; the sidebar fault was ours. The full list of themes is on the GitHub release.
+We tested the plugin with 70 free themes, including every default Twenty theme, after a support topic about Kadence. Most of the faults we found were inherited from Sermon Manager. The full list of themes is on the GitHub release.
 
 If a sermon page looks wrong after updating, turn on Theme Compatibility under Sermons > Settings > Advanced, then open a support topic so we can fix it.
 
-* Fix: with Theme Compatibility off, search boxes, dropdowns and other widgets in the theme's sidebar were damaged on sermon pages, and some printed their code as text. This was our fault, from 3.0.
+* Fix: with Theme Compatibility off, search boxes, dropdowns and other sidebar widgets were damaged on sermon pages. This was our fault, from 3.0.
 * Fix: on Hueman, a single sermon with a comment caused a critical error, and Customizr showed an empty comment list.
-* Fix: with Theme Compatibility off, sermon pages now use the theme's own layout on Blocksy, Colibri, Envo Royal, GeneratePress, Hestia, Kubio, Lightning, Mantra, Neve, OnePress, PopularFX, Sydney, Total, Twenty Ten, Twenty Nineteen, Twenty Twenty and Twenty Twenty-One. Before, they could run edge to edge, drop the sidebar below the sermon, lose the theme's header and footer, or let the footer cover the sermon.
-* Fix: with Theme Compatibility off, sermon pages on the other default themes now match their posts: the width on Twenty Eleven and Twenty Thirteen, line spacing on Twenty Twelve, the sidebars on Twenty Thirteen and Twenty Fourteen, the title on Twenty Fifteen, and the margins on Twenty Sixteen phones. On Hueman, sermon content is padded again.
-* Fix: on any other theme that floats its columns, the footer no longer rides up behind sermon pages.
-* Fix: on phones, the audio player's seek bar no longer shrinks to nothing; on a narrow player the volume slider hides instead. On block themes the player now fills the column.
-* Fix: theme button styles no longer reach the audio player (a second play button, square or dark buttons, a seek bar stopping halfway).
-* Fix: with Theme Compatibility off, search results showed every sermon twice.
-* Fix: on block themes and some others, sermon listings showed each sermon's details as one run-on line. They now show the sermon's description or, where it has none, its date, passage and preacher.
-* Fix: on Kubio, sermon pages showed no player or details with Theme Compatibility on, and no reply form with it off.
-* Fix: single sermon pages could scroll sideways on phones, from the details row and from large sermon images.
-* Fix: the featured image showed twice on Twenty Ten, Twenty Eleven and Twenty Seventeen.
-* Fix: on Twenty Fourteen with Theme Compatibility on, sermon pages were squeezed narrower than posts.
-* Fix: sermon cards were unreadable on dark themes, and the card image became a narrow strip where a theme lays results out in a grid.
-* Fix: a debug notice about loading translations too early, when another theme schedules events while it loads.
+* Fix: with Theme Compatibility off, sermon pages now follow the theme's own layout on 17 more themes, including Blocksy, GeneratePress, Hestia, Neve, OnePress and Sydney. They match posts more closely on the other default themes and Hueman.
+* Fix: on themes that float their columns, the footer no longer rides up behind sermon pages.
+* Fix: the audio player keeps its seek bar on phones, fills the column on block themes, and no longer picks up the theme's button styles.
+* Fix: with Theme Compatibility off, search results no longer show every sermon twice.
+* Fix: on block themes and some others, sermon listings now show the description, or the date, passage and preacher, instead of one run-on line.
+* Fix: on Kubio, the player and details show with Theme Compatibility on, and the reply form with it off.
+* Fix: sermon pages no longer scroll sideways on phones, and aren't squeezed on Twenty Fourteen with Theme Compatibility on.
+* Fix: the featured image no longer shows twice on Twenty Ten, Twenty Eleven and Twenty Seventeen.
+* Fix: sermon cards are readable on dark themes, and their images keep their shape where a theme lays results out in a grid.
+* Fix: a debug notice about loading translations too early.
 
 = 3.7.1 =
 
@@ -227,13 +224,13 @@ If a sermon page looks wrong after updating, turn on Theme Compatibility under S
 
 = 3.7.0 =
 
-* Improved: with the Plyr player, YouTube sermons now play from youtube-nocookie.com, YouTube's reduced-tracking address, and Vimeo is asked not to track visitors. The player's icons now load from your own site instead of cdn.plyr.io. The player looks and works as before.
-* Improved: for sites coming from Church Sermon Manager, its sermon grid block now shows the standard sermon list instead of nothing, keeping the block's number of sermons and sort order. Its taxonomy grid block shows nothing, as Sermon Manager Pro's taxonomy shortcode already does.
-* Fix: the podcast feed now gives its explicit-content flag as `false`, the form Apple Podcasts currently documents, rather than the older `no`. The meaning is unchanged.
-* Fix: podcast episodes in M4A, MP4, M4V or MOV format are now labelled with their own file type in the feed, rather than as MP3. Inherited from Sermon Manager.
-* Fix: sermons imported from Sermon Browser or Series Engine with no description no longer show "%todo_render%" as their text. This covers sermons already imported too; the next save replaces it with the usual search summary. Inherited from Sermon Manager.
-* Fix: the "Use native player on Safari" setting under Settings > Debug works again. Since 3.1 it had no effect.
-* New: readme sections on the outside services the plugin can reach, on showing your sermons elsewhere, and on switching from Church Sermon Manager.
+* Improved: with the Plyr player, YouTube sermons play from YouTube's reduced-tracking address and Vimeo is asked not to track visitors. The player's icons load from your own site.
+* Improved: for sites coming from Church Sermon Manager, its sermon grid block now shows the standard sermon list instead of nothing.
+* Fix: the podcast feed gives its explicit-content flag in the form Apple Podcasts now asks for.
+* Fix: podcast episodes in M4A, MP4, M4V or MOV format are labelled with their own file type, rather than as MP3. Inherited from Sermon Manager.
+* Fix: sermons imported from Sermon Browser or Series Engine with no description no longer show "%todo_render%" as their text. Inherited from Sermon Manager.
+* Fix: the "Use native player on Safari" setting under Settings > Advanced works again. It had no effect from 3.1.
+* New: readme sections on outside services, showing your sermons elsewhere, and switching from Church Sermon Manager.
 
 = 3.6.3 =
 
@@ -250,7 +247,7 @@ If a sermon page looks wrong after updating, turn on Theme Compatibility under S
 
 = 3.6.0 =
 
-* Improved: sermon pages are brought up to date with the themes WordPress has shipped since Sermon Manager's templates were written. On block themes (Twenty Twenty-Two onwards, including the current default, Twenty Twenty-Five), sermon pages now use the theme's own layout instead of WordPress's long-retired fallback header and sidebar, and a sermon template built in the Site Editor is now used. Other themes are unchanged.
+* Improved: on block themes (Twenty Twenty-Two onwards), sermon pages now use the theme's own layout instead of WordPress's old fallback header and sidebar, and a sermon template built in the Site Editor is used.
 * Fix: on Twenty Nineteen and on block themes, a sermon's featured image no longer shows twice.
 * Fix: on Twenty Twenty and Twenty Twenty-One, sermon pages no longer end with WordPress's fallback sidebar.
 * Fix: the `[sermons]` shortcode's `filter_value` now accepts term IDs, as documented.
@@ -274,9 +271,9 @@ Seven fixes, all inherited from the original Sermon Manager.
 
 = 3.4.9 =
 
-* Security: the Video Embed Code field on a sermon is now filtered when it is saved by someone who isn't allowed to post unfiltered HTML, such as an Author. Until now it kept whatever was typed, so an Author could add code that ran in the browser of anyone viewing the sermon. Sites where only Administrators and Editors edit sermons were not exposed. Embed codes from YouTube, Vimeo and similar keep working, and those saved by Administrators and Editors are unchanged. Codes already saved by other users are filtered when the sermon is displayed. The fault was inherited from Sermon Manager, which has carried it since 2017.
-* Fix: a video embed sent through the REST API by someone without unfiltered HTML now keeps its YouTube or Vimeo player rather than losing it.
-* For developers: `sm_get_sermon_video_embed()` returns a sermon's video embed code ready for `do_shortcode()`, and should be used in place of reading the `sermon_video` meta directly.
+* Security: the Video Embed Code field is now filtered when it's saved by someone who isn't allowed to post unfiltered HTML. Until now, an Author could add code that ran in the browser of anyone viewing the sermon. Sites where only Administrators and Editors edit sermons weren't exposed. Codes those users had already saved are filtered when the sermon is displayed, and embeds from YouTube, Vimeo and similar keep working. Inherited from Sermon Manager, which has had this fault since 2017.
+* Fix: a video embed sent through the REST API by someone without unfiltered HTML now keeps its YouTube or Vimeo player.
+* For developers: use `sm_get_sermon_video_embed()` to get a sermon's video embed code, rather than reading the `sermon_video` meta directly.
 
 = 3.4.8 =
 
@@ -284,13 +281,13 @@ Seven fixes, all inherited from the original Sermon Manager.
 
 = 3.4.7 =
 
-* Fix: a sermon with no description of its own no longer shows its passage, preacher and series in place of the description text. Version 3.4.6 began reading the sermon's post body wherever the Description field is empty, and on most sites that body holds a short summary the plugin writes there for search rather than any sermon text. That summary is now recognised and left out. Sermons brought over from Sermon Manager 2.30.0 still show their text as they did in 3.4.6.
-* Fix: that summary is no longer written over text already in the post. This was found while investigating the fault above, and there have been no reports of anyone losing text to it. Sermons whose text is held in the Description field are unaffected, which covers most sites. It is worth a look if you moved here from Sermon Manager 2.30.0, which had no Description field and kept sermon text in the post itself, or if you have typed into a sermon's editor pane, since text replaced this way cannot be recovered. The summary is now written only where the post is empty or already holds a summary the plugin wrote. Search still matches sermons on preacher, series and passage as before.
+* Fix: a sermon with no description no longer shows its passage, preacher and series in place of one. That's a short summary the plugin saves for search, and 3.4.6 had begun to show it.
+* Fix: that summary is no longer written over text typed into a sermon's editor pane, or brought over from Sermon Manager 2.30.0. Text in the Description field was never affected. There was one gap, closed in 3.8.4.
 
 = 3.4.6 =
 
-* Fix: sermons brought over from Sermon Manager 2.30.0 show their text again. 2.30.0 stored the sermon body in the post itself rather than in the Description field, so after switching to this plugin those sermons appeared with a title and a date and nothing else, in the sermon list, on the sermon's own page and in the podcast feed. The Description field is still used wherever it holds anything; the post body is now read only when it is empty. No sermon data is changed.
-* Fix: text typed into the editor pane on a sermon is displayed again on sites using the plugin's own templates. Since 3.0.2 it had only ever appeared on sites running Theme Compatibility.
+* Fix: sermons brought over from Sermon Manager 2.30.0 show their text again, in lists, on the sermon's page and in the podcast feed. 2.30.0 kept that text in the post rather than the Description field, so the plugin now looks there when the Description is empty.
+* Fix: text typed into a sermon's editor pane shows again on sites with Theme Compatibility off. It had been missing since 3.0.2.
 
 = 3.4.5 =
 
@@ -315,14 +312,14 @@ Seven fixes, all inherited from the original Sermon Manager.
 
 = 3.4.1 =
 
-* Fix: series, speaker, topic, and book images now appear on the correct items again. A one-time migration from the original Sermon Manager could attach images to the wrong terms (or none at all), so the `[sermon_images]` grid showed some items blank and others with the wrong or a duplicated image. This release repairs the affected images automatically from the preserved original data and backs up the prior state first. No action needed; images you set by hand are left untouched.
-* New: the `[sermon_images]` grid can optionally include items that have no image, showing your Default Image (Settings > Display) in their place, or a neutral placeholder if no Default Image is set. Off by default, so existing grids are unchanged; add `show_empty="yes"` to the shortcode to switch it on.
+* Fix: series, speaker, topic and book images appear on the correct items again. Moving from Sermon Manager could attach them to the wrong items, or to none. The repair runs by itself and keeps a backup. See the correction under 3.8.4 if you'd changed any images by hand.
+* New: the `[sermon_images]` grid can include items that have no image, showing your Default Image or a plain placeholder. It's off by default; add `show_empty="yes"` to switch it on.
 
 = 3.4.0 =
 
-* Fix: the Audio Health report no longer lists local audio as missing when the audio URL was saved as `http://` on a site now served over `https` (for example after an SSL migration). The file is matched regardless of scheme; genuinely missing files are still reported.
-* New: each of the six front-end filter dropdowns (speaker, series, topic, book, service type, month) can now be shown or hidden individually under Settings > Display.
-* Change: the "Month preached" filter is now hidden by default. Existing sites will see it disappear from the archive filter after updating; switch it back on under Settings > Display > Display Month Filtering. Speaker, series, topic, and book filters are unchanged.
+* Fix: the Audio Health report no longer lists local audio as missing when its address was saved as `http://` on a site that now uses `https`.
+* New: each of the six filter dropdowns (speaker, series, topic, book, service type, month) can be shown or hidden under Settings > Display.
+* Change: the "Month preached" filter is now hidden by default. To bring it back, use Settings > Display > Display Month Filtering.
 
 = 3.3.0 =
 
@@ -333,9 +330,9 @@ Seven fixes, all inherited from the original Sermon Manager.
 
 = 3.2.0 =
 
-* New: filter and group sermons by the month they were *preached*, not the date they were published, on both the front end and in the admin sermon list. A "Month preached" dropdown joins the existing speaker, series, topic, and book filters on the archive, and the admin list table gains the same preached-month filter (replacing WordPress's default published-date months dropdown for sermons).
-* New: optional month headings on the sermon archive, grouping sermons under the month they were preached.
-* Fix: the month and year date filters now include the whole of the last day of the range (previously the final day was excluded), compare dates numerically, and no longer depend on the PHP calendar extension.
+* New: filter sermons by the month they were preached, not the date they were published, on the sermon archive and in the admin sermon list.
+* New: optional month headings on the sermon archive.
+* Fix: the month and year filters now include the whole of the last day, and no longer need PHP's calendar extension.
 
 = 3.1.7 =
 
@@ -344,8 +341,8 @@ Seven fixes, all inherited from the original Sermon Manager.
 
 = 3.1.6 =
 
-* New: an optional "Delete Audio On Sermon Deletion" setting under Settings > General. When enabled, permanently deleting a sermon also removes its audio file from the Media Library, but only when no other sermon uses that file. It applies to permanent deletion only, never to sermons moved to Trash, and never touches externally hosted (URL-only) audio. Off by default, so existing sites are unchanged.
-* New: an "Audio Health" report under Sermons. Two read-only checks: sermons whose audio attachment or local file is missing (a dead player on an otherwise fine-looking sermon), and audio files in the sermons folder that no sermon references. Nothing on the screen changes or deletes anything.
+* New: an optional "Delete Audio On Sermon Deletion" setting under Settings > General. When a sermon is permanently deleted, its audio file goes from the Media Library too, unless another sermon uses it. It's off by default, and never touches sermons in the Trash or audio hosted elsewhere.
+* New: an "Audio Health" report under Sermons, listing sermons whose audio is missing and audio files no sermon uses. It only reports; it doesn't change or delete anything.
 
 = 3.1.5 =
 
@@ -356,10 +353,9 @@ Seven fixes, all inherited from the original Sermon Manager.
 
 = 3.1.4 =
 
-* New: an "Archive layout" option in Settings > Display, under Archive. Choose Classic (the existing full-width cards, unchanged), Compact list, or Grid for sermon archive pages and the [sermons] shortcode. The shortcode also accepts a layout="classic|compact|grid" attribute to override the setting per page. Classic remains the default, so existing sites are unchanged.
-* Updated the bundled CMB2 admin framework from 2.11.0 to 2.12.0, fixing several PHP 8.2/8.3 deprecation notices on the sermon edit screen and a WordPress 7.0 field-styling issue.
-* Cleared deprecation notices our own code emitted on current PHP/WordPress: the PHP 8.3 "Calling get_class() without arguments" notices from the sermon date hooks, and the "Hook contextual_help is deprecated" notice from the admin help-tab cleanup (now done on current_screen instead).
-* Refreshed the translation template (.pot) so the renamed plugin strings are available to translators.
+* New: an "Archive layout" option under Settings > Display: Classic, Compact list or Grid. The `[sermons]` shortcode also accepts `layout="classic|compact|grid"`. Classic is the default, so existing sites are unchanged.
+* Updated the bundled CMB2 library to 2.12.0, and cleared deprecation notices on current PHP and WordPress versions.
+* Refreshed the translation template, so the renamed plugin's text can be translated.
 
 = 3.1.3 =
 
@@ -379,7 +375,7 @@ Seven fixes, all inherited from the original Sermon Manager.
 
 = 3.1 =
 
-First stable release of the renamed Mattytap Sermons line, and the first WordPress.org submission. No runtime change against 3.1-rc3: this entry promotes the release-candidate cycle to stable. The rc1, rc2, and rc3 entries below record the rename from Sermon Works, the ten WordPress.org pre-review fixes, the three rc1 playback and widget regressions, and the WordPress 6.0 to 6.8 export-compatibility fix closed during the candidate cycle.
+First stable release under the name Mattytap Sermons, and the first submitted to WordPress.org. It's the same code as the last release candidate, 3.1-rc3.
 
 Earlier versions, from the 3.0 restoration to the 3.1 release candidates, are in [changelog.txt](https://github.com/mattytap/Mattytap-Sermons/blob/main/changelog.txt).
 

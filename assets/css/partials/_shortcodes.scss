@@ -1,6 +1,7 @@
 ul#wpfc_images_grid {
   display: grid;
-  grid-template-columns: 50% 50%;
+  // Shares what's left after the gap; two halves and a gap came to more than the whole (#115).
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-gap: 1rem;
   padding: 0;
 
@@ -8,6 +9,9 @@ ul#wpfc_images_grid {
     display: block;
 
     img {
+      // Block themes don't limit pictures themselves.
+      max-width: 100%;
+      height: auto;
       margin-bottom: 15px;
     }
   }

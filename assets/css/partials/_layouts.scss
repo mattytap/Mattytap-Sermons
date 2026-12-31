@@ -65,7 +65,7 @@
 }
 
 // ---- Compact list ----
-// One tight row per sermon: no excerpt, no audio player, small thumbnail,
+// One tight row per sermon: no excerpt, no audio player, small picture,
 // reduced padding. Per-card styling, so it works in any container.
 .wpfc-sermon-layout-compact {
   .wpfc-sermon-description,
@@ -89,26 +89,32 @@
   }
 
   .wpfc-sermon-image {
-    flex: 0 0 64px;
+    flex: 0 0 160px;
+    margin: 12px 0;
+    margin-inline-start: 16px;
   }
 
-  // The classic card's minimum widths would hold the thumbnail at 180px.
+  // The classic card's minimum widths would hold the picture at 180px.
   .wpfc-sermon-image,
   .wpfc-sermon-main {
     min-width: 0;
   }
 
+  // The whole picture, whatever its shape: filling the box cut the titles off
+  // wide series artwork (#116).
   .wpfc-sermon-image-img {
-    width: 64px;
-    height: 64px;
+    width: 160px;
+    height: 90px;
     padding-top: 0;
+    background-repeat: no-repeat;
+    background-size: contain;
   }
 
-  // The text keeps a usable width: below about 380px it wraps under the
-  // thumbnail. No container query, which collapses the card where a theme sizes
+  // The text keeps a usable width: below about 420px it wraps under the
+  // picture. No container query, which collapses the card where a theme sizes
   // its box from its contents (as the classic card did, #103).
   .wpfc-sermon-main {
-    flex: 1 1 316px;
+    flex: 1 1 240px;
     padding: 12px 16px;
   }
 
@@ -117,7 +123,7 @@
     padding-top: 8px;
   }
 
-  // Phones: no thumbnail, as before the row could wrap.
+  // Phones: no picture, as before the row could wrap.
   @media (max-width: 480px) {
     .wpfc-sermon-image {
       display: none;

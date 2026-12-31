@@ -33,6 +33,11 @@
     padding: 0;
   }
 
+  // A theme's heading margin would open a gap under the series name (#111).
+  &-header &-title {
+    margin-top: 0;
+  }
+
   &-meta-item {
     font-size: 14px;
     opacity: .87;
@@ -70,15 +75,29 @@
     margin-top: 24px;
     padding-top: 24px;
     border-top: 1px solid #ddd;
+    overflow: hidden;
 
+    // Each detail carries its separator in front. The row sits that much to the left, so the
+    // one at the start of every line falls outside the footer and is cut off (#111).
     .wpfc-sermon-meta-item {
       display: inline-block;
       position: relative;
+      inset-inline-start: -12px;
+      padding-inline-start: 12px;
 
-      &:not(:last-child):after {
+      &:before {
         content: '|';
-        padding: 0 4px;
+        display: flex;
+        align-items: center;
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: 4px;
         color: #ddd;
+      }
+
+      // Nothing follows it, so it needn't take up the room the others do.
+      &:last-child {
+        margin-inline-end: -12px;
       }
     }
   }
@@ -116,9 +135,11 @@
     padding: 24px;
   }
 
-  &-att-audio,
-  &-att-notes,
-  &-bulletin {
+  // Two classes, to win over WordPress's own icon sizes, which load after ours (#111).
+  &-header-aside &-att-audio,
+  &-header-aside &-att-notes,
+  &-header-aside &-att-bulletin {
+    box-sizing: content-box;
     width: auto;
     height: auto;
     padding: 4px;

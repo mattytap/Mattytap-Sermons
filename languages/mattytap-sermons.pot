@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-30T22:17:22+00:00\n"
-"Project-Id-Version: Mattytap Sermons 3.8.8\n"
+"POT-Creation-Date: 2026-12-31T13:59:24+00:00\n"
+"Project-Id-Version: Mattytap Sermons 3.8.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mattytap-sermons\n"
 "X-Domain: mattytap-sermons\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -148,7 +148,7 @@ msgid "Mattytap Sermons Settings"
 msgstr ""
 
 #: includes/admin/class-sm-admin-menus.php:34
-#: includes/class-sm-install.php:287
+#: includes/class-sm-install.php:290
 msgid "Settings"
 msgstr ""
 
@@ -1473,11 +1473,11 @@ msgstr ""
 msgid "Save changes"
 msgstr ""
 
-#: includes/class-sm-install.php:272
+#: includes/class-sm-install.php:275
 msgid "Monthly"
 msgstr ""
 
-#: includes/class-sm-install.php:287
+#: includes/class-sm-install.php:290
 msgid "View Mattytap Sermons settings"
 msgstr ""
 
@@ -1906,7 +1906,7 @@ msgstr ""
 msgid "Continue reading..."
 msgstr ""
 
-#: views/partials/content-sermon-archive.php:145
+#: views/partials/content-sermon-archive.php:144
 #: views/partials/content-sermon-single.php:80
 msgid "Passage"
 msgstr ""

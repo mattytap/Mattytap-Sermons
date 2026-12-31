@@ -619,3 +619,73 @@ function sm_update_341_repair_term_images() {
 	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals -- Legacy upstream option-key prefix; drop-in compat with Sermon Manager.
 	update_option( 'wp_sm_updater_' . __FUNCTION__ . '_done', 1 );
 }
+
+/**
+ * Fills in the term dates missed while sermons were being saved in the block editor.
+ *
+ * Published sermons only: a draft's date shouldn't move its series. Reads every sermon at
+ * once and writes only what's wrong, so a large library doesn't take long. See #113.
+ *
+ * @see SM_Dates_WP::refresh_terms_dates()
+ *
+ * @since 3.8.9
+ */
+function sm_update_389_refresh_term_dates() {
+	global $wpdb;
+
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-off read of every sermon's terms and date.
+	$rows = $wpdb->get_results(
+		$wpdb->prepare(
+			"SELECT p.ID, pm.meta_value AS sermon_date, tt.term_id
+			FROM {$wpdb->posts} p
+			INNER JOIN {$wpdb->postmeta} pm ON pm.post_id = p.ID AND pm.meta_key = 'sermon_date'
+			LEFT JOIN {$wpdb->term_relationships} tr ON tr.object_id = p.ID
+			LEFT JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id
+			WHERE p.post_type = %s AND p.post_status = 'publish'",
+			'wpfc_sermon'
+		)
+	);
+
+	$dates   = array();
+	$sermons = array();
+
+	foreach ( (array) $rows as $row ) {
+		$sermons[ (int) $row->ID ]                       = true;
+		$dates[ (int) $row->term_id ][ (int) $row->ID ] = $row->sermon_date;
+	}
+
+	$terms = get_terms(
+		array(
+			'taxonomy'   => sm_get_taxonomies(),
+			'hide_empty' => false,
+		)
+	);
+
+	foreach ( is_array( $terms ) ? $terms : array() as $term ) {
+		$right = isset( $dates[ $term->term_id ] ) ? $dates[ $term->term_id ] : array();
+		$saved = get_term_meta( $term->term_id );
+
+		// Dates left behind by sermons that have since moved to another term.
+		foreach ( array_keys( (array) $saved ) as $meta_key ) {
+			$sermon_id = 0 === strpos( $meta_key, 'sermon_date_' ) ? (int) substr( $meta_key, 12 ) : 0;
+
+			if ( isset( $sermons[ $sermon_id ] ) && ! isset( $right[ $sermon_id ] ) ) {
+				delete_term_meta( $term->term_id, $meta_key );
+			}
+		}
+
+		foreach ( $right as $sermon_id => $sermon_date ) {
+			$meta_key = 'sermon_date_' . $sermon_id;
+
+			if ( ! isset( $saved[ $meta_key ][0] ) || (string) $saved[ $meta_key ][0] !== (string) $sermon_date ) {
+				update_term_meta( $term->term_id, $meta_key, $sermon_date );
+			}
+		}
+	}
+
+	SM_Dates_WP::update_term_dates();
+
+	// Mark it as done, backup way.
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals -- Legacy upstream option-key prefix; drop-in compat with Sermon Manager.
+	update_option( 'wp_sm_updater_' . __FUNCTION__ . '_done', 1 );
+}

@@ -72,6 +72,9 @@ class SM_Install {
 		'3.4.1'   => array(
 			'sm_update_341_repair_term_images',
 		),
+		'3.8.9'   => array(
+			'sm_update_389_refresh_term_dates',
+		),
 	);
 
 	/**

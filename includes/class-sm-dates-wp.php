@@ -41,6 +41,7 @@ class SM_Dates_WP extends SM_Dates {
 	public static function hook() {
 		add_action( 'save_post_wpfc_sermon', array( self::class, 'maybe_update_date' ), 10, 3 );
 		add_action( 'save_post_wpfc_sermon', array( self::class, 'save_terms_dates' ), 20, 3 );
+		add_action( 'wp_after_insert_post', array( self::class, 'refresh_terms_dates' ) );
 		add_action( 'pre_post_update', array( self::class, 'get_original_terms' ) );
 		add_action( 'pre_post_update', array( self::class, 'get_original_date' ) );
 		add_filter( 'cmb2_override_sermon_date_meta_remove', '__return_true' );
@@ -202,6 +203,60 @@ class SM_Dates_WP extends SM_Dates {
 			// Update the main date. Both lists are zero-indexed, so merge them; a union
 			// with + would drop any new term sitting at an index the old list uses. See #74.
 			self::update_term_dates( $taxonomy, array_unique( array_merge( $orig_terms, $new_terms ) ) );
+		}
+	}
+
+	/**
+	 * Saves a published sermon's date to the terms it's stored under, and takes it off any it has left.
+	 *
+	 * save_terms_dates() only hears from the one-page form. This runs once the terms and the
+	 * date are stored and goes by the database, so it covers the block editor, the REST API,
+	 * Quick Edit and Bulk Edit too. See #113.
+	 *
+	 * @param int|WP_Post $post Post ID or object.
+	 *
+	 * @since 3.8.9
+	 */
+	public static function refresh_terms_dates( $post ) {
+		$post = get_post( $post );
+
+		if ( ! $post || 'wpfc_sermon' !== $post->post_type || 'publish' !== $post->post_status ) {
+			return;
+		}
+
+		$meta_key    = 'sermon_date_' . $post->ID;
+		$sermon_date = get_post_meta( $post->ID, 'sermon_date', true );
+
+		foreach ( sm_get_taxonomies() as $taxonomy ) {
+			$terms = wp_get_object_terms( $post->ID, $taxonomy, array( 'fields' => 'ids' ) );
+			$dated = get_terms(
+				array(
+					'taxonomy'   => $taxonomy,
+					'hide_empty' => false,
+					'fields'     => 'ids',
+					// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- One sermon's own key, and only on save.
+					'meta_key'   => $meta_key,
+				)
+			);
+
+			if ( is_wp_error( $terms ) || is_wp_error( $dated ) ) {
+				continue;
+			}
+
+			foreach ( array_diff( $dated, $terms ) as $term ) {
+				delete_term_meta( $term, $meta_key );
+			}
+
+			foreach ( $terms as $term ) {
+				update_term_meta( $term, $meta_key, $sermon_date );
+			}
+
+			$changed = array_unique( array_merge( $dated, $terms ) );
+
+			// An empty list would mean every term.
+			if ( $changed ) {
+				self::update_term_dates( $taxonomy, $changed );
+			}
 		}
 	}
 

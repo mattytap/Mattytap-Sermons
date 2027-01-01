@@ -14,7 +14,7 @@ To install by hand instead, download the zip from the
 [latest release](https://github.com/mattytap/Mattytap-Sermons/releases/latest) and upload it
 through **Plugins, Add New, Upload Plugin**.
 
-Existing Sermon Manager users can deactivate Sermon Manager and activate Mattytap Sermons in its place. Database, shortcodes, post types and taxonomies are unchanged, so existing sermons, preachers and series carry across.
+Existing Sermon Manager users can deactivate Sermon Manager and activate Mattytap Sermons in its place. Database, shortcodes, post types and taxonomies are unchanged, so existing sermons, preachers and series carry across. There's a [step-by-step guide to moving](https://mattytap.com/moving-from-sermon-manager/).
 
 Requires PHP 8.1+ and WordPress 6.0+.
 

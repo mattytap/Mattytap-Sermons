@@ -16,7 +16,7 @@ Mattytap Sermons lets a church publish sermons online with the structure they ac
 
 Mattytap Sermons is a maintained restoration of [Sermon Manager](https://wordpress.org/plugins/sermon-manager-for-wordpress/) by WP for Church. Sermon Manager's last release was 2.30.0, in September 2024. WordPress.org closed it on 3 December 2025 for a security issue, and three public CVEs remain unpatched in 2.30.0 and earlier. Mattytap Sermons has fixed all three since its first release.
 
-A Sermon Manager site, including one on 2.30.0, can switch over as a drop-in replacement, with its sermons and settings kept as they are. For developers: the `wpfc_sermon` post type, the taxonomies (`wpfc_preacher`, `wpfc_sermon_series` and the rest), the `wpfc_*` options and the view templates are unchanged.
+A Sermon Manager site, including one on 2.30.0, can switch over as a drop-in replacement, with its sermons and settings kept as they are. There's a [step-by-step guide to moving](https://mattytap.com/moving-from-sermon-manager/). For developers: the `wpfc_sermon` post type, the taxonomies (`wpfc_preacher`, `wpfc_sermon_series` and the rest), the `wpfc_*` options and the view templates are unchanged.
 
 = What Mattytap Sermons preserves =
 

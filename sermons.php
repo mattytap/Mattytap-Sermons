@@ -1,7 +1,7 @@
 <?php // phpcs:ignore
 /**
  * Plugin Name: Mattytap Sermons
- * Plugin URI: https://github.com/mattytap/Mattytap-Sermons
+ * Plugin URI: https://mattytap.com/
  * Description: A maintained restoration of WP-for-Church's Sermon Manager: add audio and video sermons, manage preachers, series, and more.
  * Version: 3.8.9
  * Author: Matt Fawcett (restoration); WP for Church (original)

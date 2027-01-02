@@ -991,6 +991,25 @@ function sm_is_legitimate_save( $post_ID ) {
 }
 
 /**
+ * Gets the duration and file size WordPress holds for an audio file in the Media Library.
+ *
+ * @param int $attachment_id The audio file's attachment ID.
+ *
+ * @return array{duration: string, size: int} Duration as hh:mm:ss and size in bytes, each
+ *               empty when WordPress doesn't know it.
+ *
+ * @since 3.8.10
+ */
+function sm_get_audio_attachment_details( $attachment_id ) {
+	$metadata = wp_get_attachment_metadata( $attachment_id );
+
+	return array(
+		'duration' => empty( $metadata['length'] ) ? '' : gmdate( 'H:i:s', (int) $metadata['length'] ),
+		'size'     => empty( $metadata['filesize'] ) ? 0 : (int) $metadata['filesize'],
+	);
+}
+
+/**
  * Validates a URL is safe to fetch server-side. Blocks SSRF.
  *
  * Rejects non-http(s) schemes, malformed URLs, known cloud-metadata

@@ -45,6 +45,8 @@ class SM_API {
 
 		$params = $request->get_params();
 
+		$previous_audio = (string) get_post_meta( $post->ID, 'sermon_audio', true );
+
 		$keys = array(
 			'sermon_audio',
 			'sermon_audio_duration',
@@ -59,16 +61,18 @@ class SM_API {
 		foreach ( $keys as $key ) {
 			$data = isset( $params[ $key ] ) ? $params[ $key ] : null;
 
-			// The REST field names sermon_video_embed and sermon_video_url are
-			// exposed for readability, but the plugin stores and renders these
-			// values under its own meta keys (the CMB2 field IDs). Map them so a
-			// video posted through the API lands where the templates read it,
-			// rather than under a key nothing renders. See #3.
+			// Some REST field names are exposed for readability, but the plugin
+			// stores and renders these values under its own meta keys (the CMB2
+			// field IDs). Map them so a value posted through the API lands where
+			// the templates read it, rather than under a key nothing renders.
+			// See #3 and #117.
 			$meta_key = $key;
 			if ( 'sermon_video_embed' === $key ) {
 				$meta_key = 'sermon_video';
 			} elseif ( 'sermon_video_url' === $key ) {
 				$meta_key = 'sermon_video_link';
+			} elseif ( 'sermon_audio_duration' === $key ) {
+				$meta_key = '_wpfc_sermon_duration';
 			}
 
 			if ( ! $data ) {
@@ -111,6 +115,85 @@ class SM_API {
 
 			add_filter( "cmb2_override_{$meta_key}_meta_remove", '__return_true' );
 			add_filter( "cmb2_override_{$meta_key}_meta_save", '__return_true' );
+		}
+
+		if ( ! empty( $params['sermon_audio'] ) ) {
+			$this->save_audio_details( $post->ID, $previous_audio, ! empty( $params['sermon_audio_duration'] ) );
+		}
+	}
+
+	/**
+	 * Keeps a sermon's Media Library link, file size and duration in step with audio sent
+	 * through the API, as the edit screen does.
+	 *
+	 * The player, the podcast feed and the API all use the linked file before the address, so
+	 * a link left over from earlier audio keeps the old recording playing. See #117 and #118.
+	 *
+	 * @param int    $post_id        The sermon ID.
+	 * @param string $previous_audio The audio address saved before this request.
+	 * @param bool   $has_duration   Whether the request gave a duration, which is then kept.
+	 *
+	 * @since 3.8.10
+	 */
+	private function save_audio_details( $post_id, $previous_audio, $has_duration ) {
+		$audio_url   = (string) get_post_meta( $post_id, 'sermon_audio', true );
+		$previous_id = (int) get_post_meta( $post_id, 'sermon_audio_id', true );
+
+		// The linked file's own address can be one WordPress can't look up, on a CDN for example.
+		if ( $previous_id && wp_get_attachment_url( $previous_id ) === $audio_url ) {
+			$audio_id = $previous_id;
+		} else {
+			$audio_id = attachment_url_to_postid( $audio_url );
+		}
+
+		if ( $audio_id !== $previous_id ) {
+			update_post_meta( $post_id, 'sermon_audio_id', $audio_id ? $audio_id : '' );
+		}
+
+		// Sending the same audio again keeps what's saved, such as a duration typed by hand.
+		if ( $previous_id ) {
+			$changed = $audio_id !== $previous_id;
+		} else {
+			$changed = set_url_scheme( $audio_url, 'https' ) !== set_url_scheme( $previous_audio, 'https' );
+		}
+
+		if ( $changed ) {
+			delete_post_meta( $post_id, '_wpfc_sermon_size' );
+
+			if ( ! $has_duration ) {
+				delete_post_meta( $post_id, '_wpfc_sermon_duration' );
+			}
+		}
+
+		if ( $audio_id ) {
+			$details = sm_get_audio_attachment_details( $audio_id );
+
+			if ( $details['duration'] && ! $has_duration ) {
+				update_post_meta( $post_id, '_wpfc_sermon_duration', $details['duration'] );
+			}
+
+			if ( $details['size'] ) {
+				update_post_meta( $post_id, '_wpfc_sermon_size', $details['size'] );
+			}
+
+			return;
+		}
+
+		// Audio hosted elsewhere: ask for its size, with the edit screen's limits and address check.
+		if ( ! get_post_meta( $post_id, '_wpfc_sermon_size', true ) && true === sm_validate_public_url( $audio_url ) ) {
+			$response = wp_remote_head(
+				$audio_url,
+				array(
+					'timeout'     => 2,
+					'redirection' => 3,
+				)
+			);
+
+			$size = is_wp_error( $response ) ? 0 : absint( wp_remote_retrieve_header( $response, 'content-length' ) );
+
+			if ( $size ) {
+				update_post_meta( $post_id, '_wpfc_sermon_size', $size );
+			}
 		}
 	}
 

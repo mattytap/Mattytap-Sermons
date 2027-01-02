@@ -75,6 +75,9 @@ class SM_Install {
 		'3.8.9'   => array(
 			'sm_update_389_refresh_term_dates',
 		),
+		'3.8.10'  => array(
+			'sm_update_3810_fill_audio_details',
+		),
 	);
 
 	/**

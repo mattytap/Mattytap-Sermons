@@ -689,3 +689,71 @@ function sm_update_389_refresh_term_dates() {
 	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals -- Legacy upstream option-key prefix; drop-in compat with Sermon Manager.
 	update_option( 'wp_sm_updater_' . __FUNCTION__ . '_done', 1 );
 }
+
+/**
+ * Fills in the audio size and duration missing from sermons added through the REST API.
+ *
+ * Only fills blanks: saved values, audio addresses and Media Library links are left alone.
+ * A duration sent through the API before 3.8.10 was saved under a name nothing read, so
+ * it's used when the Media Library has none. See #117.
+ *
+ * @since 3.8.10
+ */
+function sm_update_3810_fill_audio_details() {
+	global $wpdb;
+
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-off read of every sermon with audio.
+	$sermons = $wpdb->get_col(
+		$wpdb->prepare(
+			"SELECT DISTINCT p.ID FROM {$wpdb->posts} p
+			INNER JOIN {$wpdb->postmeta} pm ON pm.post_id = p.ID AND pm.meta_key = 'sermon_audio' AND pm.meta_value <> ''
+			WHERE p.post_type = %s",
+			'wpfc_sermon'
+		)
+	);
+
+	$uploads      = wp_get_upload_dir();
+	$uploads_host = wp_parse_url( $uploads['baseurl'], PHP_URL_HOST );
+
+	foreach ( array_chunk( array_map( 'intval', $sermons ), 200 ) as $sermon_ids ) {
+		update_meta_cache( 'post', $sermon_ids );
+
+		foreach ( $sermon_ids as $sermon_id ) {
+			$has_duration = (bool) get_post_meta( $sermon_id, '_wpfc_sermon_duration', true );
+			$has_size     = (bool) get_post_meta( $sermon_id, '_wpfc_sermon_size', true );
+
+			if ( $has_duration && $has_size ) {
+				continue;
+			}
+
+			$audio_url = get_post_meta( $sermon_id, 'sermon_audio', true );
+			$audio_id  = (int) get_post_meta( $sermon_id, 'sermon_audio_id', true );
+
+			// Audio hosted elsewhere isn't in the Media Library, so don't look for it.
+			if ( ! $audio_id && wp_parse_url( $audio_url, PHP_URL_HOST ) === $uploads_host ) {
+				$audio_id = attachment_url_to_postid( $audio_url );
+			}
+
+			$details = $audio_id ? sm_get_audio_attachment_details( $audio_id ) : array(
+				'duration' => '',
+				'size'     => 0,
+			);
+
+			if ( ! $details['duration'] ) {
+				$details['duration'] = get_post_meta( $sermon_id, 'sermon_audio_duration', true );
+			}
+
+			if ( ! $has_duration && $details['duration'] ) {
+				update_post_meta( $sermon_id, '_wpfc_sermon_duration', $details['duration'] );
+			}
+
+			if ( ! $has_size && $details['size'] ) {
+				update_post_meta( $sermon_id, '_wpfc_sermon_size', $details['size'] );
+			}
+		}
+	}
+
+	// Mark it as done, backup way.
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals -- Legacy upstream option-key prefix; drop-in compat with Sermon Manager.
+	update_option( 'wp_sm_updater_' . __FUNCTION__ . '_done', 1 );
+}

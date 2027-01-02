@@ -1,4 +1,4 @@
-# Copyright (C) 2026 Matt Fawcett (restoration); WP for Church (original)
+# Copyright (C) 2027 Matt Fawcett (restoration); WP for Church (original)
 # This file is distributed under the GPLv2.
 msgid ""
 msgstr ""
@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-31T13:59:24+00:00\n"
-"Project-Id-Version: Mattytap Sermons 3.8.9\n"
+"POT-Creation-Date: 2027-01-02T11:27:49+00:00\n"
+"Project-Id-Version: Mattytap Sermons 3.8.10\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mattytap-sermons\n"
 "X-Domain: mattytap-sermons\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -22,7 +22,7 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: sermons.php:4
-msgid "https://github.com/mattytap/Mattytap-Sermons"
+msgid "https://mattytap.com/"
 msgstr ""
 
 #. Description of the plugin
@@ -148,7 +148,7 @@ msgid "Mattytap Sermons Settings"
 msgstr ""
 
 #: includes/admin/class-sm-admin-menus.php:34
-#: includes/class-sm-install.php:290
+#: includes/class-sm-install.php:293
 msgid "Settings"
 msgstr ""
 
@@ -1473,11 +1473,11 @@ msgstr ""
 msgid "Save changes"
 msgstr ""
 
-#: includes/class-sm-install.php:275
+#: includes/class-sm-install.php:278
 msgid "Monthly"
 msgstr ""
 
-#: includes/class-sm-install.php:290
+#: includes/class-sm-install.php:293
 msgid "View Mattytap Sermons settings"
 msgstr ""
 
@@ -1818,37 +1818,37 @@ msgctxt "slug"
 msgid "sermons"
 msgstr ""
 
-#: includes/sm-core-functions.php:1008
+#: includes/sm-core-functions.php:1027
 msgid "URL is empty or not a string."
 msgstr ""
 
-#: includes/sm-core-functions.php:1013
+#: includes/sm-core-functions.php:1032
 msgid "URL is malformed."
 msgstr ""
 
-#: includes/sm-core-functions.php:1017
+#: includes/sm-core-functions.php:1036
 msgid "Only http and https URLs are allowed."
 msgstr ""
 
-#: includes/sm-core-functions.php:1028
+#: includes/sm-core-functions.php:1047
 msgid "Cloud metadata hostnames are blocked."
 msgstr ""
 
-#: includes/sm-core-functions.php:1037
+#: includes/sm-core-functions.php:1056
 msgid "Could not resolve host."
 msgstr ""
 
-#: includes/sm-core-functions.php:1055
+#: includes/sm-core-functions.php:1074
 msgid "Address resolves to a private or reserved IP range."
 msgstr ""
 
-#: includes/sm-core-functions.php:1476
-#: includes/sm-core-functions.php:1564
+#: includes/sm-core-functions.php:1495
+#: includes/sm-core-functions.php:1583
 msgid "Bible Text:"
 msgstr ""
 
-#: includes/sm-core-functions.php:1492
-#: includes/sm-core-functions.php:1564
+#: includes/sm-core-functions.php:1511
+#: includes/sm-core-functions.php:1583
 msgid "Series:"
 msgstr ""
 

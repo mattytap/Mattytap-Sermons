@@ -4,7 +4,7 @@ Tags: church, sermon, podcast, preaching, audio
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 3.8.9
+Stable tag: 3.8.10
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -115,6 +115,16 @@ Before 3.8.0 we tested the plugin with 70 free themes from WordPress.org, with T
 
 If your sermon pages look wrong, first turn on Theme Compatibility under Sermons > Settings > Advanced. It lets your theme draw the page and fixes most layout problems straight away. If that doesn't help, open a support topic. Include the theme's name and version, a link to a sermon page, a screenshot, and what you expected to see. If you're willing to try the fix on your site before it's released, we'll fix it.
 
+= Where are the filter boxes on my sermons page? =
+
+The boxes for preacher, series, topic, book and service type show by themselves with most themes. Block themes, such as Twenty Twenty-Five, draw the sermons page themselves, so you add the boxes once:
+
+1. Go to Appearance > Editor > Templates and choose "Add template", then "Archive: Sermon". If WordPress asks you to choose a pattern, pick the first one, which is your page as it looks now.
+2. Add a Shortcode block above the list of sermons and type `[sermon_sort_fields]` in it.
+3. Save.
+
+If you use Blocks for Sermon Manager, its Sermon Filter Block adds the same boxes.
+
 = Is there a paid version or commercial support? =
 
 No. Mattytap Sermons is GPLv2 free software with no paid tier, no premium add-ons, and no commercial support. Help is free on the support forum. Code fixes are welcome on GitHub, and translations through [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/mattytap-sermons/).
@@ -141,6 +151,15 @@ The Plyr player's icons are part of the plugin and load from your own site.
 Mattytap Sermons is a restoration of [Sermon Manager for WordPress](https://wordpress.org/plugins/sermon-manager-for-wordpress/), originally by WP for Church (Jason Westbrook and contributors). The full upstream contributor list is recorded in [CONTRIBUTORS.md](https://github.com/mattytap/Mattytap-Sermons/blob/main/CONTRIBUTORS.md). Translations were originally contributed by GITNE (German, Polish), Gilles Pilloud (French), and the Dutch translation behind v2.15.13.
 
 == Changelog ==
+
+= 3.8.10 =
+
+* Fix: on phones, a sermon's video now has a seek bar you can use. On a small screen the volume slider makes way for it. The mute button stays.
+* Fix: the picture grid from `[sermon_images]` now fits the page. On block themes, large pictures no longer overlap.
+* Fix: the compact layout now shows the whole of each sermon's picture. It used to be cut down to a small square, which could chop off the title.
+* Fix: podcast apps now show the right length for sermons added by another program through the REST API, using audio from your Media Library. The update fills in the length for ones you've already added that way.
+* Fix: if another program replaces a sermon's audio, visitors now hear the new recording, not the old one.
+* New in the FAQ: how to add the filter boxes to your sermons page if you use a block theme.
 
 = 3.8.9 =
 
@@ -380,6 +399,10 @@ First stable release under the name Mattytap Sermons, and the first submitted to
 Earlier versions, from the 3.0 restoration to the 3.1 release candidates, are in [changelog.txt](https://github.com/mattytap/Mattytap-Sermons/blob/main/changelog.txt).
 
 == Upgrade Notice ==
+
+= 3.8.10 =
+
+Sermon videos have a usable seek bar on phones, and sermon pictures fit properly. Sermons added through the REST API now show their length in podcast apps.
 
 = 3.8.9 =
 
